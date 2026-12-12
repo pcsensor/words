@@ -353,8 +353,69 @@ func TestPracticeSettingsAndManualRange(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if old.state.PracticePerRound != 10 || old.state.PracticeWindow != 30 || old.state.PracticeRange != nil {
+	if old.state.PracticePerRound != 10 || old.state.PracticeWindow != 30 || old.state.PracticeRange != nil || old.state.SequenceRange != nil {
 		t.Fatal("legacy practice defaults")
+	}
+}
+
+func TestSequenceRangeSeparateFromPracticeRange(t *testing.T) {
+	dir := t.TempDir()
+	s, err := openServer(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2026, 12, 12, 10, 0, 0, 0, s.zone)
+	apply := func(a Action) {
+		t.Helper()
+		if err := s.apply(a, now); err != nil {
+			t.Fatal(a, err)
+		}
+	}
+	rng := func(lo, hi int) []int {
+		out := []int{}
+		for i := lo; i <= hi; i++ {
+			out = append(out, i)
+		}
+		return out
+	}
+	apply(Action{Type: "practiceRange", ID: 100, Value: 109})
+	apply(Action{Type: "sequenceRange", ID: 200, Value: 219})
+	v := s.view(now)
+	if v.PracticeRange == nil || v.PracticeRange.Start != 100 || v.PracticeRange.End != 109 || v.SequenceRange == nil || v.SequenceRange.Start != 200 || v.SequenceRange.End != 219 || !slices.Equal(v.Practice, rng(100, 109)) || v.Cursor != 0 {
+		t.Fatal("ranges not separate", v.PracticeRange, v.SequenceRange, v.Practice)
+	}
+	for _, a := range []Action{
+		{Type: "sequenceRange", ID: 220, Value: 219},
+		{Type: "sequenceRange", ID: 200, Value: 1000},
+		{Type: "practiceRange", ID: 109, Value: 100},
+	} {
+		if s.apply(a, now) == nil || s.state.SequenceRange.Start != 200 || s.state.SequenceRange.End != 219 || s.state.PracticeRange.Start != 100 || s.state.PracticeRange.End != 109 {
+			t.Fatal("invalid range accepted", a)
+		}
+	}
+	// 清除专项练习范围不影响顺序打乱范围，反之亦然。
+	apply(Action{Type: "clearPracticeRange"})
+	v = s.view(now)
+	if v.PracticeRange != nil || v.SequenceRange == nil || !slices.Equal(v.Practice, rng(0, 19)) {
+		t.Fatal("clear practice range affected sequence range", v.Practice)
+	}
+	apply(Action{Type: "range", ID: 205, Value: 2})
+	v = s.view(now)
+	if v.Cursor != 0 || v.Studied != 1 || v.SequenceRange == nil || v.SequenceRange.Start != 200 {
+		t.Fatal("sequence range grading moved sequence position")
+	}
+	apply(Action{Type: "clearSequenceRange"})
+	if v = s.view(now); v.SequenceRange != nil || v.PracticeRange != nil {
+		t.Fatal("clear sequence range")
+	}
+	apply(Action{Type: "practiceRange", ID: 100, Value: 109})
+	apply(Action{Type: "sequenceRange", ID: 200, Value: 219})
+	s, err = openServer(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if v = s.view(now); v.PracticeRange.Start != 100 || v.PracticeRange.End != 109 || v.SequenceRange.Start != 200 || v.SequenceRange.End != 219 || !slices.Equal(v.Practice, rng(100, 109)) {
+		t.Fatal("separate ranges restore")
 	}
 }
 

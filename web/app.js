@@ -19,7 +19,9 @@ const small=(action,name,title,cls='')=>btn(action,icon(name),'icon '+cls,title)
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let pickOrigin='home',words,ids,state,busy=false,timer,session,route='home',query='',filter='all',page=0
-let rangePurpose='practice',rangeStart=null,rangeEnd=null
+let rangePurpose='practice'
+const rangeDrafts={practice:{start:null,end:null},sequence:{start:null,end:null}}
+const rangeDraft=()=>rangeDrafts[rangePurpose]
 const card=i=>state.cards[i]||{}
 const day=d=>state.days[d]||{new:0,review:0,quiz:0,correct:0}
 const studiedThisWeek=()=>Array.from({length:weekDay()+1},(_,i)=>day(offset(-i)).new).reduce((sum,n)=>sum+n,0)
@@ -62,7 +64,7 @@ function header(){
   $('header').innerHTML=`<div class="bar wrap">
     <a href="#home" class="brand"><img src="/logo.svg" alt="">词屿</a>
     <nav>${Object.entries(nav).map(([k,v])=>`<a href="#${k}" ${(route===k||(route==='pick'||route==='rangePick')&&k==='library')?'aria-current="page"':''}>${v}</a>`).join('')}</nav>
-    <div class="tools">${small('search','Search','搜索单词')}${small('settings','Settings','学习设置')}<i></i>${btn('profile',sprite('cat'),'avatar','个人学习记录')}</div>
+    <div class="tools">${small('search','Search','搜索单词')}${small('settings','Settings','发音设置')}<i></i>${btn('profile',sprite('cat'),'avatar','个人学习记录')}</div>
   </div>`
 }
 function week(){
@@ -103,16 +105,80 @@ function nextBatch(mode,pool){
   return chosen
 }
 const mistakes=()=>state.practice.filter(i=>card(i).wrong)
+function planSettingsPanel(){
+  const enabled=state.planEnabled,range=state.sequenceRange
+  return `<div id="planSettingsPanel" class="inlineSettings" hidden>
+    <label class="row planSwitch">启用每日计划<input id="enabled" type="checkbox" role="switch" ${enabled?'checked':''}></label>
+    <div id="quota" ${enabled?'':'hidden'}><label for="goal">每日新词量</label><div class="row inputrow"><input id="goal" type="number" min="1" max="200" value="${state.goal}"><span>词 / 天</span></div>
+    <div class="quick">${[10,20,30,50,100].map(n=>btn('amount:'+n,n+' 词','chip')).join('')}</div></div>
+    <p id="planInfo" class="inlineHint">${enabled?'先复习到期词，再按每日额度接触新词。关闭后首页切换为顺序学习。':'按词表顺序自由学习，不限词数。重新开启后可继续原计划。'}</p>
+    <div class="row inlineRangeRow"><span>顺序打乱范围：${range?'第 '+(range.start+1)+'–'+(range.end+1)+' 词':'未选择（默认按顺序学习）'}</span><span class="scopeActions">${range?btn('sequenceShuffle','开始打乱学习','link')+btn('rangePick:sequence','更换范围','link')+btn('clearSequenceRange','清除打乱范围','link'):btn('rangePick:sequence','选择范围打乱学习','link')}</span></div>
+  </div>`
+}
+function practiceSettingsPanel(){
+  return `<div id="practiceSettingsPanel" class="panel practiceSettings" hidden>
+    <label for="perRound">每轮练习词数</label><div class="row inputrow"><input id="perRound" type="number" min="1" max="100" value="${perRound()}"><span>词 / 轮</span></div>
+    <div class="quick">${[5,10,20,30,50].map(n=>btn('perRound:'+n,n+' 词','chip')).join('')}</div>
+    <p class="inlineHint">拼写、听音辨义、英选汉和错词巩固每轮的题数。</p>
+    <label for="practiceWindow">顺序词池段大小</label><div class="row inputrow"><input id="practiceWindow" type="number" min="10" max="200" value="${state.practiceWindow||30}"><span>词</span></div>
+    <div class="quick">${[20,30,50,100,200].map(n=>btn('practiceWindow:'+n,n+' 词','chip')).join('')}</div>
+    <p id="practiceInfo" class="inlineHint">未手动选择专项练习范围时，顺序模式默认练习池保留的最近已学词数。</p>
+  </div>`
+}
+function showPracticeInfo(){
+  const p=$('#perRound'),w=$('#practiceWindow'),info=$('#practiceInfo')
+  if(!p||!w||!info)return
+  info.textContent=Number(w.value)<Number(p.value)?'提示：段大小小于每轮题数时，每轮将练习段内全部词。':'未手动选择专项练习范围时，顺序模式默认练习池保留的最近已学词数。'
+}
+function attachHomeSettings(){
+  const enabled=$('#enabled'),goal=$('#goal')
+  if(enabled&&goal){
+    enabled.onchange=async()=>{
+      const y=window.scrollY
+      $('#quota').hidden=!enabled.checked
+      const goalVal=enabled.checked?Number(goal.value):state.goal
+      if(await save('goal',0,goalVal,enabled.checked)){
+        render()
+        const panel=$('#planSettingsPanel');if(panel)panel.hidden=false
+        window.scrollTo(0,y);notify('学习计划已保存')
+      }else render()
+    }
+    goal.onchange=async()=>{
+      if(!state.planEnabled)return
+      const y=window.scrollY
+      if(await save('goal',0,Number(goal.value),true)){
+        render()
+        const panel=$('#planSettingsPanel');if(panel)panel.hidden=false
+        window.scrollTo(0,y);notify('每日新词量已保存')
+      }else render()
+    }
+  }
+  const perRoundEl=$('#perRound'),windowEl=$('#practiceWindow')
+  if(perRoundEl&&windowEl){
+    const savePractice=async()=>{
+      if(await save('goal',0,state.goal,state.planEnabled,undefined,{perRound:Number(perRoundEl.value),window:Number(windowEl.value)})){
+        const scope=$('#practiceScope');if(scope)scope.textContent=practiceLabel()
+        showPracticeInfo();notify('练习设置已保存')
+      }else render()
+    }
+    perRoundEl.onchange=savePractice
+    windowEl.onchange=savePractice
+    perRoundEl.oninput=showPracticeInfo
+    windowEl.oninput=showPracticeInfo
+    showPracticeInfo()
+  }
+}
 function sequenceHero(){
   const i=state.cursor, end=i===words.length
   return `<div class="plan sequential">
-    <div class="planTitle"><h1>顺序学习</h1>${btn('settings',icon('Settings',14)+'学习设置','adjust')}</div>
+    <div class="planTitle"><h1>顺序学习</h1>${btn('planSettings',icon('Settings',14)+'学习设置','adjust')}</div>
     <div class="bookmark">
       <span>${end?'已到词表末尾':'第 '+(i+1)+' 词 / '+words.length}</span>
       <b>${end?'本轮已结束':esc(words[i].term)}</b>${end?'':ipa(i)}
     </div>
     <div class="heroActions">${btn(end?'jump:0':'sequence',(end?'从头学习':i?'继续学习':'开始学习')+icon('ArrowRight',19),'primary start')}
     ${btn('choose','选择起点'+icon('ChevronRight',16),'secondary')}</div>
+    ${planSettingsPanel()}
   </div>`
 }
 function home(){
@@ -121,10 +187,11 @@ function home(){
   main.innerHTML=`<section class="hero">
     <canvas width="400" height="140" aria-hidden="true"></canvas>
     ${state.planEnabled?`<div class="plan">
-      <div class="planTitle"><h1>今日计划</h1>${btn('settings',icon('PencilLine',14)+'调整计划','adjust')}</div>
+      <div class="planTitle"><h1>今日计划</h1>${btn('planSettings',icon('PencilLine',14)+'调整计划','adjust')}</div>
       <div class="numbers">${[[n,'待学新词'],[r,'待复习'],[d.new,'今日已学']].map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>
       <div class="heroActions">${btn(n+r?'learn':'stats',cta+icon(n+r?'ArrowRight':'CircleCheck',19),'primary start')}
       ${btn('choose','顺序学习'+icon('ChevronRight',16),'secondary')}</div>
+      ${planSettingsPanel()}
     </div>`:sequenceHero()}
   </section>
   <div class="duo">
@@ -139,64 +206,33 @@ function home(){
     </section>${week()}
   </div>
   <section class="booksHome"><div class="row"><h2>分级词本</h2>${btn('books','查看词本'+icon('ChevronRight',16),'link')}</div>${shelf(false)}</section>
-  <section class="practice"><div class="row"><h2>专项练习</h2><span class="scope">${practiceLabel()}</span><span class="scopeActions">${btn('rangePick:practice',state.practiceRange?'更换范围':'选择范围','link')}${state.practiceRange?btn('clearRange','恢复跟随','link'):''}</span></div>
+  <section class="practice"><div class="row"><h2>专项练习</h2><span class="scope" id="practiceScope">${practiceLabel()}</span><span class="scopeActions">${btn('practiceSettings','练习设置','link')}${btn('rangePick:practice',state.practiceRange?'更换范围':'选择范围','link')}${state.practiceRange?btn('clearRange','恢复跟随','link'):''}</span></div>
+    ${practiceSettingsPanel()}
     <div class="modes">${Object.entries(modes).map(([k,[title,desc,pic]])=>btn('mode:'+k,`<span class="tile ${pic}">${sprite(pic)}</span><span><b>${title}</b><small>${desc}</small></span>${icon('ChevronRight',17)}`,'mode')).join('')}</div>
   </section>`
-  coast($('.hero canvas'));coast($('.cover canvas'),true)
+  coast($('.hero canvas'));coast($('.cover canvas'),true);attachHomeSettings()
 }
 function popup(title,content){
   modal.innerHTML=`<div class="row"><h2>${title}</h2>${small('close','X','关闭')}</div>${content}`
   modal.showModal()
 }
 function settings(){
-  popup('学习设置',`<form id="settings">
-    <label class="row planSwitch">启用每日计划<input id="enabled" type="checkbox" role="switch" ${state.planEnabled?'checked':''}></label>
-    <div id="quota"><label for="goal">每日新词量</label><div class="row inputrow"><input id="goal" required type="number" min="1" max="200" value="${state.goal}"><span>词 / 天</span></div>
-    <div class="quick">${[10,20,30,50,100].map(n=>btn('amount:'+n,n+' 词','chip')).join('')}</div>
-    </div><p id="planInfo"></p>
-    <label for="perRound">每轮练习词数</label><div class="row inputrow"><input id="perRound" required type="number" min="1" max="100" value="${perRound()}"><span>词 / 轮</span></div>
-    <div class="quick">${[5,10,20,30,50].map(n=>btn('perRound:'+n,n+' 词','chip')).join('')}</div>
-    <p class="caption" style="text-align:left;margin-top:10px">拼写、听音辨义、英选汉和错词巩固每轮的题数。</p>
-    <label for="practiceWindow">顺序词池段大小</label><div class="row inputrow"><input id="practiceWindow" required type="number" min="10" max="200" value="${state.practiceWindow||30}"><span>词</span></div>
-    <div class="quick">${[20,30,50,100,200].map(n=>btn('practiceWindow:'+n,n+' 词','chip')).join('')}</div>
-    <p class="caption" id="practiceInfo" style="text-align:left;margin-top:10px">未手动选择练习范围时，顺序学习练习池保留的最近已学词数。</p>
+  // 右上角设置只保留发音偏好；计划参数在首页计划区、练习参数在首页专项练习区直接设置。
+  popup('发音设置',`<form id="settings">
     <label for="accent">英语发音</label>
     <select id="accent"><option value="en-US">美式英语</option><option value="en-GB">英式英语</option></select>
     <label class="toggle"><input type="checkbox" id="auto">学习时自动朗读</label>
     <button class="primary wide">保存设置</button></form>`)
-  function showPlan(){
-    const enabled=$('#enabled').checked
-    $('#quota').hidden=!enabled
-    $('#goal').disabled=!enabled
-    $('#planInfo').textContent=enabled?'先复习到期词，再按每日额度接触新词。关闭后首页切换为顺序学习。':'按词表顺序自由学习，不限词数。重新开启后可继续原计划。'
-  }
-  $('#enabled').onchange=showPlan
-  showPlan()
-  function showPracticeInfo(){
-    const small=Number($('#practiceWindow').value)<Number($('#perRound').value)
-    $('#practiceInfo').textContent=small?'提示：段大小小于每轮题数时，每轮将练习段内全部词。':'未手动选择练习范围时，顺序学习练习池保留的最近已学词数。'
-  }
-  $('#perRound').oninput=showPracticeInfo
-  $('#practiceWindow').oninput=showPracticeInfo
-  showPracticeInfo()
   $('#accent').value=localStorage.accent||'en-US'
   $('#auto').checked=localStorage.auto==='yes'
   $('#settings').onsubmit=async e=>{
     e.preventDefault()
-    const enabled=$('#enabled').checked,goal=enabled?Number($('#goal').value):state.goal,accent=$('#accent').value,auto=$('#auto').checked
-    const perRoundVal=Number($('#perRound').value),windowVal=Number($('#practiceWindow').value)
-    const changed=goal!==state.goal||perRoundVal!==perRound()||windowVal!==(state.practiceWindow||30), switchMode=enabled!==state.planEnabled
-    if(await save('goal',0,goal,enabled,undefined,{perRound:perRoundVal,window:windowVal})){
-      localStorage.accent=accent;localStorage.auto=auto?'yes':'no'
-      modal.close()
-      stopAudio()
-      if(session&&Object.hasOwn(modes,session.mode)&&(changed||switchMode))navigate('home')
-      else if(!enabled&&session?.mode==='learn')navigate('home')
-      else if(changed&&session?.mode==='learn')begin('learn')
-      else if(!session)render()
-      else document.querySelectorAll('.ipa').forEach(el=>el.outerHTML=ipa(Number(el.dataset.word)))
-      notify('学习设置已保存')
-    }
+    localStorage.accent=$('#accent').value;localStorage.auto=$('#auto').checked?'yes':'no'
+    modal.close()
+    stopAudio()
+    if(!session)render()
+    else document.querySelectorAll('.ipa').forEach(el=>el.outerHTML=ipa(Number(el.dataset.word)))
+    notify('发音设置已保存')
   }
 }
 function choose(){
@@ -204,7 +240,7 @@ function choose(){
   popup('顺序学习',`<form id="choose">
     <p>${atEnd?'已到词表末尾，可重新选择起点。':'当前起点 · 第 '+(current+1)+' 词　'+esc(words[current].term)}</p>
     <div class="row chooseRow"><label for="position">选择起点</label>${btn('pick',icon('BookOpen',16)+'去词库选择'+icon('ChevronRight',14),'link')}</div>
-    <div class="row chooseRow"><span>或选一段词打乱学习</span>${btn('rangePick:sequence','去词库选择范围'+icon('ChevronRight',14),'link')}</div>
+    <div class="row chooseRow"><span>${state.sequenceRange?'打乱范围：第 '+(state.sequenceRange.start+1)+'–'+(state.sequenceRange.end+1)+' 词（与专项练习分开）':'或选一段词打乱学习（与专项练习分开选）'}</span><span class="scopeActions">${state.sequenceRange?btn('sequenceShuffle','打乱学习本范围','link'):''}${btn('rangePick:sequence',(state.sequenceRange?'更换范围':'去词库选择范围')+icon('ChevronRight',14),'link')}</span></div>
     <input id="position" type="search" autocomplete="off" placeholder="输入序号、英文或中文释义" maxlength="70">
     <div class="matches"></div>
     <button class="primary wide" id="jump"></button>
@@ -325,16 +361,18 @@ function startBook(n, from){
 }
 function rangeBanner(){
   if(route!=='rangePick')return ''
-  const both=rangeStart!=null&&rangeEnd!=null
-  const lo=both?Math.min(rangeStart,rangeEnd):null,hi=both?Math.max(rangeStart,rangeEnd):null
-  const title=!both?(rangeStart==null?'第一步：点击起始词':'第二步：点击结束词\n已选起始：第 '+(rangeStart+1)+' 词 '+esc(words[rangeStart].term)):'范围：第 '+(lo+1)+'–'+(hi+1)+' 词，共 '+(hi-lo+1)+' 词'
-  const desc=rangePurpose==='sequence'?'将按打乱顺序学习这个范围，不改变原来的顺序学习位置。':'保存后，四个专项练习模块都按这个范围打乱出题。'
-  return `<section class="panel rangeBanner"><div class="row"><div><b>${title.replaceAll('\n','<br>')}</b><p class="caption" style="text-align:left;margin-top:6px">${desc}</p></div><div class="rangeActions">${both?btn('rangeReset','重新选择','link')+btn('rangeConfirm',rangePurpose==='sequence'?'开始打乱学习':'保存练习范围','primary'):btn('rangeCancel','取消选择','link')}</div></div></section>`
+  const draft=rangeDraft(),{start,end}=draft
+  const both=start!=null&&end!=null
+  const lo=both?Math.min(start,end):null,hi=both?Math.max(start,end):null
+  const scopeName=rangePurpose==='sequence'?'顺序学习打乱范围':'专项练习范围'
+  const title=!both?(start==null?'第一步：点击起始词':'第二步：点击结束词\n已选起始：第 '+(start+1)+' 词 '+esc(words[start].term)):'范围：第 '+(lo+1)+'–'+(hi+1)+' 词，共 '+(hi-lo+1)+' 词'
+  const desc=rangePurpose==='sequence'?'单独保存，不影响专项练习范围。确认后保存并按打乱顺序学习这个范围，不改变原来的默认顺序学习位置。':'单独保存，不影响顺序学习打乱范围。保存后，四个专项练习模块都按这个范围打乱出题。'
+  return `<section class="panel rangeBanner"><div class="row"><div><b>${scopeName}<br>${title.replaceAll('\n','<br>')}</b><p class="caption" style="text-align:left;margin-top:6px">${desc}</p></div><div class="rangeActions">${both?btn('rangeReset','重新选择','link')+btn('rangeConfirm',rangePurpose==='sequence'?'保存并开始打乱学习':'保存专项练习范围','primary'):btn('rangeCancel','取消选择','link')}</div></div></section>`
 }
 function library(){
   if(!state.planEnabled&&filter==='due')filter='all'
   let stars=route==='stars', picking=route==='pick', ranging=route==='rangePick'
-  main.innerHTML=`<div class="row pagehead"><h1>${ranging?'选择学习范围':picking?'从词库选择起点':stars?'生词本':'单词库'}</h1>${ranging?btn('rangeCancel','取消选择','link'):picking?btn('cancelPick','取消选择','link'):stars?btn('mode:stars','生词自测'+icon('ArrowRight',17),'primary'):''}</div>
+  main.innerHTML=`<div class="row pagehead"><h1>${ranging?(rangePurpose==='sequence'?'选择顺序学习范围':'选择专项练习范围'):picking?'从词库选择起点':stars?'生词本':'单词库'}</h1>${ranging?btn('rangeCancel','取消选择','link'):picking?btn('cancelPick','取消选择','link'):stars?btn('mode:stars','生词自测'+icon('ArrowRight',17),'primary'):''}</div>
   ${rangeBanner()}
   <section class="panel listpanel"><div class="filters">
     <label class="search">${icon('Search',18)}<input type="search" id="q" aria-label="搜索序号、单词或释义" placeholder="序号、英文或中文释义" value="${esc(query)}"></label>
@@ -361,8 +399,9 @@ function results(){
     const status=route==='books'?ratings[selectedBook]:c.last?'已学':'未学习'
     const note=route==='books'?'':c.wrong?'待巩固':isDue(c)?'待复习':c.mastered?'完全掌握':''
     const text=`<span class="headword"><b>${esc(w.term)}</b>${ipa(i)}</span><span><em>${w.pos}</em> ${esc(w.meaning)}</span><small>${status}${note?'<br>'+note:''}</small>`
-    const rangeLabel=rangeEnd!=null?'选为结束词':rangeStart!=null?'选为结束词':'选为起始词'
-    const marked=ranging&&(i===rangeStart||i===rangeEnd)
+    const draft=rangeDraft()
+    const rangeLabel=draft.end!=null?'选为结束词':draft.start!=null?'选为结束词':'选为起始词'
+    const marked=ranging&&(i===draft.start||i===draft.end)
     return `<div class="entry${(picking&&i===state.cursor)||marked?' current':''}"><span class="ordinal">${i+1}</span>${btn((picking?'jump:':ranging?'rangeWord:':'detail:')+i,text,'entrybody')}${sound(i)}${picking?btn('jump:'+i,'从这里开始','chooseWord'):ranging?btn('rangeWord:'+i,rangeLabel,'chooseWord'):star(i)}</div>`
   }).join('')+`<div class="pager">${page?btn('page:-1',icon('ChevronLeft',16)+'上一页','chip'):''}${page+1} / ${pages}${page+1<pages?btn('page:1','下一页'+icon('ChevronRight',16),'chip'):''}</div>`:
   `<div class="empty">${icon('BookMarked',40)}<p>${route==='stars'&&!query&&filter==='all'?'在单词旁点亮星标，就能在这里集中练习。':'没有找到符合条件的单词。'}</p>${btn(route==='stars'?'library':'clear',route==='stars'?'去单词库':'清除筛选','primary')}</div>`)
@@ -383,7 +422,7 @@ function sequenceSession(){
   return {mode:'sequence',queue:ids.slice(state.cursor),index:0,title:'顺序学习',miss:[],right:0}
 }
 function startRangeShuffle(lo,hi){
-  session={mode:'range',queue:shuffle(ids.slice(lo,hi+1)),index:0,title:'打乱范围学习',miss:[],right:0,moved:0}
+  session={mode:'range',queue:shuffle(ids.slice(lo,hi+1)),index:0,title:'打乱范围学习',miss:[],right:0,moved:0,rangeStart:lo,rangeEnd:hi}
   navigate('study')
 }
 function begin(mode){
@@ -424,7 +463,7 @@ function study(){
   if(done&&(inBook||inRange)){
     body=`<div class="complete">${icon('CircleCheck',58)}<h1>本轮已完成</h1>
       <p>${inRange?`本轮打乱学习 ${s.index} 词，完全掌握 ${s.right} 词`:`本轮复习 ${s.index} 词，${s.book===-1?'已全部归入对应词本':s.moved+' 词已移至其他词本'}`}</p>
-      <div class="actions">${btn('home','返回首页','chip')}${inRange?btn('rangePick:sequence','再换范围打乱学习','primary'):btn('exit','返回词本','primary')}</div></div>`
+      <div class="actions">${btn('home','返回首页','chip')}${inRange?btn('rangeAgain','再练同一范围','chip')+btn('rangePick:sequence','再换范围打乱学习','primary'):btn('exit','返回词本','primary')}</div></div>`
   }else if(done){
     const quizMode=!learn
     const actions=btn('home','返回首页','chip')+(ordered?btn('choose','选择起点','primary'):quizMode?btn('mode:'+s.mode,'再来一轮','primary')+(s.miss.length?btn('mode:errors','错词巩固','chip'):''):s.miss.length?btn('mode:errors','错词巩固','primary'):btn('stats','查看统计','primary'))
@@ -530,32 +569,47 @@ async function act(action,button){
       break
     case 'close':modal.close();break
     case 'settings':settings();break
-    case 'amount':$('#goal').value=i;break
-    case 'perRound':$('#perRound').value=i;$('#perRound').dispatchEvent(new Event('input'));break
-    case 'practiceWindow':$('#practiceWindow').value=i;$('#practiceWindow').dispatchEvent(new Event('input'));break
+    case 'amount':{const el=$('#goal');if(el){el.value=i;el.dispatchEvent(new Event('change'))}break}
+    case 'perRound':{const el=$('#perRound');if(el){el.value=i;el.dispatchEvent(new Event('change'))}break}
+    case 'practiceWindow':{const el=$('#practiceWindow');if(el){el.value=i;el.dispatchEvent(new Event('change'))}break}
+    case 'planSettings':{const panel=$('#planSettingsPanel');if(panel)panel.hidden=!panel.hidden;break}
+    case 'practiceSettings':{const panel=$('#practiceSettingsPanel');if(panel)panel.hidden=!panel.hidden;break}
     case 'rangePick':
       modal.close()
-      rangePurpose=arg||'practice';rangeStart=null;rangeEnd=null
+      rangePurpose=arg||'practice'
       navigate('rangePick')
       break
-    case 'rangeWord':
+    case 'rangeWord':{
       if(route!=='rangePick')break
-      if(rangeStart==null)rangeStart=i
-      else rangeEnd=i
+      const draft=rangeDraft()
+      if(draft.start==null)draft.start=i
+      else draft.end=i
       render()
       break
-    case 'rangeReset':rangeStart=null;rangeEnd=null;render();break
-    case 'rangeCancel':rangeStart=null;rangeEnd=null;navigate('home');break
+    }
+    case 'rangeReset':{const draft=rangeDraft();draft.start=null;draft.end=null;render();break}
+    case 'rangeCancel':{const draft=rangeDraft();draft.start=null;draft.end=null;navigate('home');break}
     case 'rangeConfirm':{
-      if(rangeStart==null||rangeEnd==null)break
-      const lo=Math.min(rangeStart,rangeEnd),hi=Math.max(rangeStart,rangeEnd)
-      rangeStart=null;rangeEnd=null
-      if(rangePurpose==='sequence')startRangeShuffle(lo,hi)
-      else if(await save('practiceRange',lo,hi))navigate('home')
+      const draft=rangeDraft()
+      if(draft.start==null||draft.end==null)break
+      const lo=Math.min(draft.start,draft.end),hi=Math.max(draft.start,draft.end)
+      draft.start=null;draft.end=null
+      if(rangePurpose==='sequence'){
+        if(await save('sequenceRange',lo,hi))startRangeShuffle(lo,hi)
+      }else if(await save('practiceRange',lo,hi))navigate('home')
       break
     }
+    case 'sequenceShuffle':
+      if(state.sequenceRange)startRangeShuffle(state.sequenceRange.start,state.sequenceRange.end)
+      break
+    case 'rangeAgain':
+      if(s&&s.rangeStart!=null)startRangeShuffle(s.rangeStart,s.rangeEnd)
+      break
     case 'clearRange':
       if(await save('clearPracticeRange',0))render()
+      break
+    case 'clearSequenceRange':
+      if(await save('clearSequenceRange',0))render()
       break
     case 'choose':choose();break
     case 'pick':pickOrigin=location.hash==='#sequence'?'sequence':'home';navigate('pick');break

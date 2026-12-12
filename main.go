@@ -69,6 +69,7 @@ type State struct {
 	PracticePerRound int            `json:"practicePerRound"`
 	PracticeWindow   int            `json:"practiceWindow"`
 	PracticeRange    *PracticeRange `json:"practiceRange,omitempty"`
+	SequenceRange    *PracticeRange `json:"sequenceRange,omitempty"`
 	Cards            map[int]Card   `json:"cards"`
 	Days             map[string]Day `json:"days"`
 }
@@ -158,6 +159,9 @@ func openServer(dir string) (*Server, error) {
 	}
 	if r := s.state.PracticeRange; r != nil && (r.Start < 0 || r.End < r.Start || r.End >= len(s.words)) {
 		return nil, errors.New("invalid practice range")
+	}
+	if r := s.state.SequenceRange; r != nil && (r.Start < 0 || r.End < r.Start || r.End >= len(s.words)) {
+		return nil, errors.New("invalid sequence range")
 	}
 	for id, c := range s.state.Cards {
 		if c.Rating != nil {
@@ -312,6 +316,14 @@ func (s *Server) apply(a Action, now time.Time) error {
 		st.PracticeRange = &PracticeRange{Start: a.ID, End: a.Value}
 	case "clearPracticeRange":
 		st.PracticeRange = nil
+	case "sequenceRange":
+		// 顺序学习打乱范围与专项练习手动范围分开保存，互不影响。
+		if a.Value < a.ID || a.Value >= len(s.words) {
+			return invalid
+		}
+		st.SequenceRange = &PracticeRange{Start: a.ID, End: a.Value}
+	case "clearSequenceRange":
+		st.SequenceRange = nil
 	case "seek":
 		st.SequenceStart = &a.ID
 		st.Cursor = a.ID
@@ -404,7 +416,7 @@ func (s *Server) apply(a Action, now time.Time) error {
 	default:
 		return invalid
 	}
-	if a.Type != "goal" && a.Type != "seek" && a.Type != "practiceRange" && a.Type != "clearPracticeRange" {
+	if a.Type != "goal" && a.Type != "seek" && a.Type != "practiceRange" && a.Type != "clearPracticeRange" && a.Type != "sequenceRange" && a.Type != "clearSequenceRange" {
 		st.Cards[a.ID] = c
 	}
 	if a.Type == "quiz" || a.Type == "grade" || a.Type == "sequence" || a.Type == "book" || a.Type == "range" {

@@ -253,6 +253,12 @@ em{color:var(--teal);font-family:Georgia,serif;margin-right:6px}
 .rangeBanner{margin-bottom:18px}
 .rangeActions{display:flex;gap:14px;align-items:center;flex:none}
 .rangeActions .primary{min-height:40px;padding:0 16px;font-size:14px}
+.inlineSettings{margin-top:18px;background:#ffffffb8;border-radius:14px;padding:14px 16px;text-align:left}
+.inlineSettings label,.practiceSettings label{display:block;margin-top:16px;font-weight:600}
+.inlineSettings>label:first-child,.practiceSettings>label:first-child{margin-top:0}
+.inlineHint{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6}
+.inlineRangeRow{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.practiceSettings{margin-top:16px}
 .ipa{display:block;margin-top:9px;font:19px/1.4 "Arial","Helvetica Neue","DejaVu Sans",sans-serif;letter-spacing:.2px;color:#546b77;overflow-wrap:anywhere}
 .ipa small{font:500 12px/1.4 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;vertical-align:2px;color:#627b86}
 .bookmark{gap:1px;margin:15px 0 20px}
