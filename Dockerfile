@@ -1,6 +1,6 @@
 FROM golang:1.27-alpine AS build
 WORKDIR /src
-COPY go.mod main.go main_test.go words.json pronunciation.json ./
+COPY go.mod *.go words.json pronunciation.json ./
 COPY web/ ./web/
 RUN go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /ciyu . && mkdir /data
 

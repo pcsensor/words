@@ -18,7 +18,7 @@ const btn=(action,label,cls='',title='')=>`<button type="button" class="${cls}" 
 const small=(action,name,title,cls='')=>btn(action,icon(name),'icon '+cls,title)
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-let pickOrigin='home',words,ids,state,busy=false,timer,session,route='home',query='',filter='all',page=0
+let pickOrigin='home',words,ids,state,busy=false,timer,session,route='home',query='',filter='all',page=0,authConfigured=false
 let rangePurpose='practice'
 const rangeDrafts={practice:{start:null,end:null},sequence:{start:null,end:null}}
 const rangeDraft=()=>rangeDrafts[rangePurpose]
@@ -43,6 +43,7 @@ function notify(msg){
 }
 async function request(url,options){
   const r=await fetch(url,options)
+  if(r.status===401){location.href='/login?next='+encodeURIComponent(location.pathname+location.hash);throw Error('请先登录')}
   if(!r.ok&&r.status!==409)throw Error(r.status===400?'进度有变化，请刷新后重试':'无法读取或保存进度，请检查服务后重试')
   return [await r.json(),r.status]
 }
@@ -64,7 +65,7 @@ function header(){
   $('header').innerHTML=`<div class="bar wrap">
     <a href="#home" class="brand"><img src="/logo.svg" alt="">词屿</a>
     <nav>${Object.entries(nav).map(([k,v])=>`<a href="#${k}" ${(route===k||(route==='pick'||route==='rangePick')&&k==='library')?'aria-current="page"':''}>${v}</a>`).join('')}</nav>
-    <div class="tools">${small('search','Search','搜索单词')}${small('settings','Settings','发音设置')}<i></i>${btn('profile',sprite('cat'),'avatar','个人学习记录')}</div>
+    <div class="tools">${small('search','Search','搜索单词')}${small('settings','Settings','发音设置')}${authConfigured?small('logout','LogOut','退出登录'):''}<i></i>${btn('profile',sprite('cat'),'avatar','个人学习记录')}</div>
   </div>`
 }
 function week(){
@@ -568,6 +569,7 @@ async function act(action,button){
       else $('#q').focus()
       break
     case 'close':modal.close();break
+    case 'logout':await fetch('/api/logout',{method:'POST'}).catch(()=>{});location.href='/login';break
     case 'settings':settings();break
     case 'amount':{const el=$('#goal');if(el){el.value=i;el.dispatchEvent(new Event('change'))}break}
     case 'perRound':{const el=$('#perRound');if(el){el.value=i;el.dispatchEvent(new Event('change'))}break}
@@ -677,8 +679,8 @@ document.addEventListener('keydown',e=>{
 window.addEventListener('hashchange',render)
 async function init(){
   try{
-    const [[book],[data]]=await Promise.all([request('/api/words'),request('/api/progress')])
-    state=data;words=book;ids=words.map((_,i)=>i);render()
+    const [[book],[data],[auth]]=await Promise.all([request('/api/words'),request('/api/progress'),request('/api/auth/status')])
+    state=data;authConfigured=!!auth.configured;words=book;ids=words.map((_,i)=>i);render()
   }catch(e){main.innerHTML='<p class="empty">无法加载词书，请检查网络后重试。</p>'+btn('reload','重新加载','primary');console.error(e)}
 }
 async function refresh(){

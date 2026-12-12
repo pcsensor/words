@@ -80,23 +80,76 @@ func TestPlanAndPersistence(t *testing.T) {
 	}
 }
 
+func loginCookie(t *testing.T, s *Server, username, password string) string {
+	t.Helper()
+	body := `{"username":"` + username + `","password":"` + password + `"}`
+	r := httptest.NewRequest("POST", "/api/login", strings.NewReader(body))
+	r.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	s.handler().ServeHTTP(rec, r)
+	if rec.Code != 200 {
+		t.Fatalf("login: got %d, body %s", rec.Code, rec.Body.String())
+	}
+	for _, c := range rec.Result().Cookies() {
+		if c.Name == authCookieName {
+			return c.String()
+		}
+	}
+	t.Fatal("login did not set session cookie")
+	return ""
+}
+
 func TestHTTP(t *testing.T) {
 	s, err := openServer(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := s.handler("testing-only")
+	cfg, err := newAuthConfig("tester", "testing-only-12")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := writeAuthConfig(s.authPath, cfg); err != nil {
+		t.Fatal(err)
+	}
+	handler := s.handler()
+	for _, tc := range []struct {
+		path string
+		want int
+	}{
+		{"/", 302}, {"/api/words", 401}, {"/login", 200},
+	} {
+		r := httptest.NewRequest("GET", tc.path, nil)
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, r)
+		if rec.Code != tc.want {
+			t.Errorf("unauthenticated %s: got %d, want %d", tc.path, rec.Code, tc.want)
+		}
+		if tc.path == "/" && !strings.HasPrefix(rec.Header().Get("Location"), "/login?next=") {
+			t.Errorf("unauthenticated redirect: %q", rec.Header().Get("Location"))
+		}
+	}
+	// 错误密码不发 Cookie；正确密码得到 HttpOnly 会话 Cookie。
+	wrong := httptest.NewRequest("POST", "/api/login", strings.NewReader(`{"username":"tester","password":"wrong-password"}`))
+	wrong.Header.Set("Content-Type", "application/json")
+	wrongRec := httptest.NewRecorder()
+	handler.ServeHTTP(wrongRec, wrong)
+	if wrongRec.Code != 401 || strings.Contains(wrongRec.Header().Get("Set-Cookie"), authCookieName) {
+		t.Fatalf("wrong login: got %d, set-cookie %q", wrongRec.Code, wrongRec.Header().Get("Set-Cookie"))
+	}
+	cookie := loginCookie(t, s, "tester", "testing-only-12")
+	if !strings.Contains(cookie, "HttpOnly") || !strings.Contains(cookie, "SameSite=Lax") {
+		t.Fatalf("session cookie attributes: %s", cookie)
+	}
 	for _, tc := range []struct {
 		path, body, origin string
-		auth               bool
 		want               int
 	}{
-		{"/", "", "", false, 401}, {"/", "", "", true, 200}, {"/api/words", "", "", true, 200},
-		{"/progress.json", "", "", true, 404}, {"/api/progress", `{"type":"grade","id":1000}`, "", true, 400},
-		{"/api/progress", `{"type":"goal","value":0}`, "", true, 400},
-		{"/api/progress", `{"type":"star"}`, "https://other.example", true, 403},
-		{"/api/progress", `{"type":"star"}`, "", true, 200},
-		{"/api/progress", `{"type":"grade","revision":0}`, "", true, 409},
+		{"/", "", "", 200}, {"/api/words", "", "", 200},
+		{"/progress.json", "", "", 404}, {"/api/progress", `{"type":"grade","id":1000}`, "", 400},
+		{"/api/progress", `{"type":"goal","value":0}`, "", 400},
+		{"/api/progress", `{"type":"star"}`, "https://other.example", 403},
+		{"/api/progress", `{"type":"star"}`, "", 200},
+		{"/api/progress", `{"type":"grade","revision":0}`, "", 409},
 	} {
 		method := "GET"
 		if tc.body != "" {
@@ -104,9 +157,7 @@ func TestHTTP(t *testing.T) {
 		}
 		r := httptest.NewRequest(method, tc.path, strings.NewReader(tc.body))
 		r.Header.Set("Content-Type", "application/json")
-		if tc.auth {
-			r.SetBasicAuth("study", "testing-only")
-		}
+		r.Header.Set("Cookie", cookie)
 		if tc.origin != "" {
 			r.Header.Set("Origin", tc.origin)
 		}
@@ -114,6 +165,115 @@ func TestHTTP(t *testing.T) {
 		handler.ServeHTTP(rec, r)
 		if rec.Code != tc.want {
 			t.Errorf("%s %s: got %d, want %d", tc.path, tc.body, rec.Code, tc.want)
+		}
+	}
+}
+
+func TestAuthCommandsAndSessions(t *testing.T) {
+	dir := t.TempDir()
+	var out strings.Builder
+	if err := runSetAuth(nil, dir, strings.NewReader("alice\ncorrect horse battery\ncorrect horse battery\n"), &out); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, "auth.json")
+	if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0600 {
+		t.Fatalf("auth file permission: %v %v", info, err)
+	}
+	cfg, exists, err := loadAuthConfig(path)
+	if err != nil || !exists || cfg.Username != "alice" || !cfg.verify("alice", "correct horse battery") || cfg.verify("alice", "wrong-password") || cfg.verify("bob", "correct horse battery") {
+		t.Fatal("set-auth")
+	}
+	now := time.Date(2026, 12, 12, 10, 0, 0, 0, time.UTC)
+	token, _, err := cfg.sessionToken(now)
+	if err != nil || !cfg.validSession(token, now) || cfg.validSession(token+"x", now) || cfg.validSession(token, now.Add(8*24*time.Hour)) {
+		t.Fatal("session token")
+	}
+	if err := runSetPassword(nil, dir, strings.NewReader("new correct horse\nnew correct horse\n"), &out); err != nil {
+		t.Fatal(err)
+	}
+	cfg, _, _ = loadAuthConfig(path)
+	if cfg.Username != "alice" || cfg.verify("alice", "correct horse battery") || !cfg.verify("alice", "new correct horse") || cfg.validSession(token, now) {
+		t.Fatal("set-password did not rotate credentials")
+	}
+	if err := runSetUsername([]string{"-username", "bob"}, dir, strings.NewReader(""), &out); err != nil {
+		t.Fatal(err)
+	}
+	cfg, _, _ = loadAuthConfig(path)
+	if cfg.Username != "bob" || !cfg.verify("bob", "new correct horse") || cfg.verify("alice", "new correct horse") {
+		t.Fatal("set-username")
+	}
+	shortDir := t.TempDir()
+	if err := runSetAuth(nil, shortDir, strings.NewReader("alice\nshort\nshort\n"), &out); err == nil {
+		t.Fatal("short password accepted")
+	}
+	if _, err := os.Stat(filepath.Join(shortDir, "auth.json")); !os.IsNotExist(err) {
+		t.Fatalf("short password created auth file: %v", err)
+	}
+	for in, want := range map[string]string{
+		"":                     "/",
+		"/#study":              "/#study",
+		"/books/1?x=1":         "/books/1?x=1",
+		"//evil.example":       "/",
+		"https://evil.example": "/",
+		"/login":               "/",
+	} {
+		if got := sanitizeNext(in); got != want {
+			t.Errorf("sanitizeNext(%q)=%q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestLoginThrottleAndLoopbackDev(t *testing.T) {
+	s, err := openServer(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := newAuthConfig("tester", "testing-only-12")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := writeAuthConfig(s.authPath, cfg); err != nil {
+		t.Fatal(err)
+	}
+	handler := s.handler()
+	login := func(password string) int {
+		r := httptest.NewRequest("POST", "/api/login", strings.NewReader(`{"username":"tester","password":"`+password+`"}`))
+		r.Header.Set("Content-Type", "application/json")
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, r)
+		return rec.Code
+	}
+	for i := 0; i < 4; i++ {
+		if code := login("wrong-password"); code != 401 {
+			t.Fatalf("wrong login %d: got %d", i, code)
+		}
+	}
+	if code := login("wrong-password"); code != 429 {
+		t.Fatalf("fifth wrong login: got %d, want 429", code)
+	}
+	if code := login("testing-only-12"); code != 429 {
+		t.Fatalf("locked correct login: got %d, want 429", code)
+	}
+
+	dev, err := openServer(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	devHandler := dev.handler()
+	local := httptest.NewRequest("GET", "/", nil)
+	local.RemoteAddr = "127.0.0.1:1234"
+	local.Host = "127.0.0.1:8080"
+	rec := httptest.NewRecorder()
+	devHandler.ServeHTTP(rec, local)
+	if rec.Code != 200 {
+		t.Fatalf("loopback dev: got %d", rec.Code)
+	}
+	for path, want := range map[string]int{"/": 503, "/api/words": 503, "/login": 200} {
+		r := httptest.NewRequest("GET", path, nil)
+		rec := httptest.NewRecorder()
+		devHandler.ServeHTTP(rec, r)
+		if rec.Code != want {
+			t.Errorf("unconfigured remote %s: got %d, want %d", path, rec.Code, want)
 		}
 	}
 }
@@ -436,11 +596,18 @@ func TestPronunciations(t *testing.T) {
 			}
 		}
 	}
+	cfg, err := newAuthConfig("tester", "demo-password-12")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := writeAuthConfig(s.authPath, cfg); err != nil {
+		t.Fatal(err)
+	}
 	r := httptest.NewRequest("GET", "/audio/uk/21.mp3", nil)
-	r.SetBasicAuth("study", "demo")
+	r.Header.Set("Cookie", loginCookie(t, s, "tester", "demo-password-12"))
 	r.Header.Set("Range", "bytes=0-63")
 	rec := httptest.NewRecorder()
-	s.handler("demo").ServeHTTP(rec, r)
+	s.handler().ServeHTTP(rec, r)
 	if rec.Code != 206 || rec.Body.Len() != 64 || rec.Header().Get("Content-Type") != "audio/mpeg" {
 		t.Fatal(rec.Code, rec.Header())
 	}

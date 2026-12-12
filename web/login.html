@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f9fa">
+<title>登录 · 词屿</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/login.css">
+<script defer src="/login.js"></script>
+</head>
+<body class="loginBody">
+<main class="panel loginCard">
+  <div class="loginBrand"><img src="/logo.svg" alt="">词屿</div>
+  <h1>登录</h1>
+  <p>登录后继续你的考研英语学习。</p>
+  <div id="setupNotice" class="loginNotice" hidden>服务尚未设置登录账号，请先在服务端通过命令设置用户名和密码。</div>
+  <form id="loginForm">
+    <label for="username">用户名</label>
+    <input id="username" name="username" autocomplete="username" required maxlength="64" autofocus>
+    <label for="password">密码</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+    <p id="loginError" class="loginError" role="alert" hidden></p>
+    <button id="loginButton" class="primary wide" type="submit">登录</button>
+  </form>
+</main>
+</body>
+</html>

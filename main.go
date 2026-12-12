@@ -1,19 +1,20 @@
 package main
 
 import (
-	"crypto/sha256"
-	"crypto/subtle"
 	"embed"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"log"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 	_ "time/tzdata"
@@ -93,14 +94,17 @@ type Action struct {
 }
 type Server struct {
 	sync.Mutex
-	state State
-	path  string
-	words []Word
-	zone  *time.Location
+	state         State
+	path          string
+	authPath      string
+	loginMu       sync.Mutex
+	loginAttempts map[string]*loginAttempt
+	words         []Word
+	zone          *time.Location
 }
 
 func openServer(dir string) (*Server, error) {
-	s := &Server{path: filepath.Join(dir, "progress.json"), state: State{PlanEnabled: true, Cursor: -1, Goal: 20, PracticePerRound: 10, PracticeWindow: 30, Cards: map[int]Card{}, Days: map[string]Day{}}}
+	s := &Server{path: filepath.Join(dir, "progress.json"), authPath: filepath.Join(dir, "auth.json"), loginAttempts: map[string]*loginAttempt{}, state: State{PlanEnabled: true, Cursor: -1, Goal: 20, PracticePerRound: 10, PracticeWindow: 30, Cards: map[int]Card{}, Days: map[string]Day{}}}
 	zone, err := time.LoadLocation("Asia/Shanghai")
 	if err != nil {
 		return nil, err
@@ -476,7 +480,7 @@ func (s *Server) progress(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(s.view(now))
 }
 
-func (s *Server) handler(password string) http.Handler {
+func (s *Server) handler() http.Handler {
 	m := http.NewServeMux()
 	m.HandleFunc("GET /api/words", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -484,54 +488,111 @@ func (s *Server) handler(password string) http.Handler {
 	})
 	m.HandleFunc("GET /api/progress", s.progress)
 	m.HandleFunc("POST /api/progress", s.progress)
+	m.HandleFunc("GET /api/auth/status", s.authStatus)
+	m.HandleFunc("POST /api/login", s.login)
+	m.HandleFunc("POST /api/logout", s.logout)
+	m.HandleFunc("GET /login", s.loginPage)
 	web, _ := fs.Sub(assets, "web")
 	m.Handle("GET /", http.FileServerFS(web))
-	expected := sha256.Sum256([]byte(password))
 	return http.NewCrossOriginProtection().Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
 		w.Header().Set("Cache-Control", "no-store")
-		if password == "" && r.Host != "localhost" && r.Host != "127.0.0.1" && r.Host != "[::1]" {
-			host, _, err := net.SplitHostPort(r.Host)
-			if err != nil || (host != "localhost" && !net.ParseIP(host).IsLoopback()) {
-				http.Error(w, "本机访问请使用 localhost 或回环地址", http.StatusForbidden)
+		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Referrer-Policy", "same-origin")
+		cfg, exists, err := loadAuthConfig(s.authPath)
+		if err != nil {
+			log.Print("登录配置无效:", err)
+			if strings.HasPrefix(r.URL.Path, "/api/") {
+				writeAuthJSON(w, http.StatusInternalServerError, map[string]any{"error": "登录配置无效，请通过服务端命令重新设置"})
+			} else {
+				http.Error(w, "登录配置无效，请通过服务端命令重新设置", http.StatusInternalServerError)
+			}
+			return
+		}
+		if !exists {
+			// 未设置登录账号时，仅允许本机回环直连的开发访问；其余请求一律拒绝。
+			if isLoopbackRequest(r) || isPublicAuthPath(r) {
+				m.ServeHTTP(w, r)
 				return
 			}
+			if strings.HasPrefix(r.URL.Path, "/api/") {
+				writeAuthJSON(w, http.StatusServiceUnavailable, map[string]any{"error": "尚未设置登录账号，请先通过服务端命令设置用户名和密码"})
+			} else {
+				http.Error(w, "服务尚未设置登录账号，请通过服务端命令设置用户名和密码", http.StatusServiceUnavailable)
+			}
+			return
 		}
-		if password != "" {
-			user, pass, ok := r.BasicAuth()
-			hash := sha256.Sum256([]byte(pass))
-			if !ok || user != "study" || subtle.ConstantTimeCompare(hash[:], expected[:]) != 1 {
-				w.Header().Set("WWW-Authenticate", `Basic realm="Ciyu", charset="UTF-8"`)
-				http.Error(w, "请登录", 401)
+		if isPublicAuthPath(r) {
+			if r.URL.Path == "/login" && s.validSession(r, cfg) {
+				http.Redirect(w, r, "/", http.StatusFound)
 				return
 			}
+			m.ServeHTTP(w, r)
+			return
 		}
-		m.ServeHTTP(w, r)
+		if s.validSession(r, cfg) {
+			m.ServeHTTP(w, r)
+			return
+		}
+		if strings.HasPrefix(r.URL.Path, "/api/") {
+			writeAuthJSON(w, http.StatusUnauthorized, map[string]any{"error": "请先登录"})
+			return
+		}
+		next := r.URL.Path
+		if r.URL.RawQuery != "" {
+			next += "?" + r.URL.RawQuery
+		}
+		http.Redirect(w, r, "/login?next="+url.QueryEscape(next), http.StatusFound)
 	}))
 }
+
+func dataDir() string {
+	if dir := os.Getenv("DATA_DIR"); dir != "" {
+		return dir
+	}
+	return "data"
+}
+
 func main() {
+	if len(os.Args) > 1 {
+		var err error
+		switch os.Args[1] {
+		case "set-auth":
+			err = runSetAuth(os.Args[2:], dataDir(), os.Stdin, os.Stdout)
+		case "set-password":
+			err = runSetPassword(os.Args[2:], dataDir(), os.Stdin, os.Stdout)
+		case "set-username":
+			err = runSetUsername(os.Args[2:], dataDir(), os.Stdin, os.Stdout)
+		default:
+			fmt.Fprintf(os.Stderr, "用法: %s [set-auth|set-password|set-username]\n直接运行不带参数启动服务。\n", os.Args[0])
+			os.Exit(2)
+		}
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		return
+	}
 	addr := os.Getenv("ADDR")
 	if addr == "" {
 		addr = "127.0.0.1:8080"
 	}
-	dir := os.Getenv("DATA_DIR")
-	if dir == "" {
-		dir = "data"
-	}
-	password := os.Getenv("APP_PASSWORD")
+	dir := dataDir()
 	host, _, err := net.SplitHostPort(addr)
 	if err != nil {
 		log.Fatal(err)
-	}
-	if !net.ParseIP(host).IsLoopback() && len(password) < 12 {
-		log.Fatal("非回环地址监听必须设置至少 12 字节的 APP_PASSWORD")
 	}
 	s, err := openServer(dir)
 	if err != nil {
 		log.Fatal(err)
 	}
-	srv := http.Server{Addr: addr, Handler: s.handler(password), ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second}
+	if _, exists, err := loadAuthConfig(s.authPath); err != nil {
+		log.Fatalf("登录配置无效，请通过 %s set-auth 命令重新设置: %v", os.Args[0], err)
+	} else if !exists && !isLoopbackHost(host) {
+		log.Printf("警告：尚未设置登录账号，服务将拒绝未登录访问；请运行 %s set-auth 设置用户名和密码", os.Args[0])
+	}
+	srv := http.Server{Addr: addr, Handler: s.handler(), ReadTimeout: 10 * time.Second, WriteTimeout: 15 * time.Second, IdleTimeout: 60 * time.Second}
 	log.Printf("词屿 http://%s", addr)
 	log.Fatal(srv.ListenAndServe())
 }

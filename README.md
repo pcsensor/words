@@ -6,6 +6,7 @@
 
 | 页面 | 可用功能 | 使用方法 |
 | --- | --- | --- |
+| 登录 | 自定义登录页、会话保持、退出登录 | 已设置登录账号时，未登录访问页面会跳转登录页，接口返回未登录状态；右上角退出图标可退出。仅未设置账号时，本机回环直连为免登录开发模式，见云服务器部署一节 |
 | 学习首页 | 每日计划开关、顺序学习、整本进度、本周打卡 | 默认每天 20 个新词，可调为 1 至 200 个。按默认速度，50 天可完成首轮新词 |
 | 顺序学习 | 选起点、连续翻卡、退出续学 | 点“选择起点”再点“去词库选择”，找到目标词后点“从这里开始”。也可直接输入序号或搜索英文和中文释义 |
 | 学习卡片 | 翻卡回忆、朗读、收藏、四档自评 | 空格看释义，R 朗读，1 / 2 / 3 / 4 分别表示不认识、模糊、认识、完全掌握。每次提交自动保存 |
@@ -64,41 +65,57 @@ go test ./...
 go run .
 ```
 
-访问 [本机首页](http://127.0.0.1:8080)。若要使用交付时的预览地址，运行 `ADDR=127.0.0.1:18793 go run .`。同一进度目录只启动一个进程。默认仅监听回环地址，不设密码。
+访问 [本机首页](http://127.0.0.1:8080)。若要使用交付时的预览地址，运行 `ADDR=127.0.0.1:18793 go run .`。同一进度目录只启动一个进程。默认仅监听回环地址；未设置登录账号时，本机回环直连免登录，经域名或非回环地址访问则必须先用命令设置账号。在本机启用登录可先运行 `go run . set-auth` 按提示设置用户名和密码（密码至少 12 个字符，输入时不回显），再运行 `go run .`，浏览器会打开自定义登录页。
+
+## 登录与账号管理
+
+应用不再读取 `.env` 或环境变量中的密码（旧部署中的 `APP_PASSWORD` 将被忽略）。用户名和密码通过服务端命令维护，密码以 PBKDF2-HMAC-SHA256 加盐哈希保存在数据目录的 `auth.json`（权限 0600，不保存明文）。直接运行下面任一命令并按提示输入即可，密码输入不回显、需要输入两次确认：
+
+```sh
+./ciyu set-auth        # 设置或修改用户名和密码
+./ciyu set-password    # 只修改密码，保留用户名
+./ciyu set-username    # 只修改用户名，保留密码
+```
+
+数据目录由 `DATA_DIR` 决定（默认 `./data`）。脚本场景可使用 `-password-stdin` 从标准输入依次读取密码和确认密码；`-password` 参数可用于自动化，但会进入命令历史和进程列表，不推荐在交互终端使用。三种命令都会让已有登录会话立即失效，修改后无需重启服务。
+
+自定义登录页位于 `/login`，界面与应用一致。登录成功后签发有效期 7 天的 `HttpOnly` 会话 Cookie，在 HTTPS 或反向代理声明 HTTPS 时带 `Secure`，同站请求带 `SameSite=Lax`；修改用户名或密码会轮换会话密钥，旧会话立即失效。同一来源连续输错 5 次密码会锁定登录 10 分钟并返回限速提示。未设置任何账号时，只有同时满足“请求经回环地址直连、目标主机为回环地址或 `localhost`”的本机访问免登录；经公网域名、反向代理或非回环地址访问会被拒绝并提示先通过命令设置账号。
 
 ## 云服务器部署
 
-这是个人单用户版。所有登录设备共用一份进度。推荐在单台 Linux 服务器选下列一种方式运行，再配置 HTTPS。服务内置 HTTP Basic 登录，用户名固定为 `study`。请为公网使用设置强随机密码，保持 8080 仅在回环地址监听。服务监听非回环地址时要求密码至少 12 字节。
+这是个人单用户版。所有登录设备共用一份进度。推荐在单台 Linux 服务器选下列一种方式运行，再配置 HTTPS。服务内置自定义登录页，用户名和密码由服务端命令设置（密码至少 12 个字符），不再使用 `.env`。请保持 8080 仅在回环地址监听、只经 HTTPS 对外提供服务；未设置登录账号时，非回环访问会被拒绝。
 
 ### 方案一 · 从源码构建并用 systemd 运行
 
-将本仓库放到 Linux 服务器，进入仓库根目录。服务器需要 Go 1.25 或以上版本、systemd 和 OpenSSL。Go 会把词表、音标、英美发音和网页一起编入可执行文件。
+将本仓库放到 Linux 服务器，进入仓库根目录。服务器需要 Go 1.25 或以上版本和 systemd。Go 会把词表、音标、英美发音和网页一起编入可执行文件。
 
 ```sh
 go test ./...
 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o ciyu .
 sudo install -m 755 ciyu /usr/local/bin/ciyu
 sudo install -m 644 deploy/ciyu.service /etc/systemd/system/ciyu.service
-sudo sh -c 'umask 077; if [ ! -e /etc/ciyu.env ]; then password=$(openssl rand -hex 24) && printf "APP_PASSWORD=%s\n" "$password" > /etc/ciyu.env; fi'
 sudo systemctl daemon-reload
+# 设置登录账号（密码至少 12 个字符，输入不回显）；单元使用动态用户时，
+# 命令以 root 生成后需把账号文件属主改为状态目录属主：
+sudo env DATA_DIR=/var/lib/ciyu /usr/local/bin/ciyu set-auth
+sudo chown "$(stat -c %u /var/lib/ciyu)" /var/lib/ciyu/auth.json
 sudo systemctl enable --now ciyu
 sudo systemctl status ciyu
 ```
 
-密码保存在服务器的 `/etc/ciyu.env`，用 `sudo journalctl -u ciyu` 查看运行日志。进度保存在 `/var/lib/ciyu/progress.json`。升级时先构建并安装新版程序，再执行 `sudo systemctl restart ciyu`。
+账号密码哈希保存在 `/var/lib/ciyu/auth.json`（权限 0600），进度保存在 `/var/lib/ciyu/progress.json`。用 `sudo journalctl -u ciyu` 查看运行日志。修改用户名或密码可重复运行上面的 `set-auth` 命令（或用 `set-password`、`set-username` 只改其中一项），旧会话会立即失效。升级时先构建并安装新版程序（旧服务单元文件请更新为仓库中的新版，`/etc/ciyu.env` 不再需要），再执行 `sudo systemctl restart ciyu`；若账号文件尚未设置，用浏览器经回环地址访问只会提示先通过命令设置账号。
 
 ### 方案二 · Docker Compose
 
 在已安装 Docker 和 Compose 的服务器项目根目录执行。首次构建要能拉取 Go 构建镜像。
 
 ```sh
-umask 077
-test -e .env || printf 'APP_PASSWORD=%s\n' "$(openssl rand -hex 24)" > .env
 docker compose up -d --build
+docker compose exec -it words /ciyu set-auth
 docker compose logs --tail 50 words
 ```
 
-密码在项目根目录的 `.env` 中。进度保存在命名卷 `progress`，可用 `docker compose cp words:/data/progress.json ~/ciyu-progress-backup.json` 备份。不要用 `docker compose down -v` 删除数据卷。不要将密码或备份提交到代码库。
+不再需要 `.env`。容器启动后先通过上面命令在容器内按提示设置用户名和密码（至少 12 个字符），设置完成即可通过登录页登录，修改后无需重启。进度和账号文件都保存在命名卷 `progress` 的 `/data` 目录（分别为 `progress.json` 与 `auth.json`），可用 `docker compose cp words:/data/progress.json ~/ciyu-progress-backup.json` 备份进度，并一并妥善备份 `auth.json`。不要用 `docker compose down -v` 删除数据卷。不要将账号文件或备份提交到代码库。
 
 ### HTTPS 入口
 
@@ -109,11 +126,11 @@ caddy validate --config /etc/caddy/Caddyfile
 systemctl reload caddy
 ```
 
-通过浏览器打开自己的 HTTPS 域名，输入 `study` 和部署生成的密码。应用使用域名根路径。只有在正确配置了 HTTPS 后才通过公网传输密码。部署后可用 `curl -u study https://你的域名/api/progress` 交互输入密码检查进度。
+通过浏览器打开自己的 HTTPS 域名，未登录会自动进入自定义登录页，输入通过服务端命令设置的用户名和密码即可登录；退出登录使用右上角工具区的退出图标。应用使用域名根路径。只有在正确配置了 HTTPS 后才通过公网传输密码；反向代理应原样传递请求主机名，并在终止 TLS 时声明 `X-Forwarded-Proto: https`，登录 Cookie 才会带 `Secure` 标记。
 
 ### 数据与恢复
 
-默认数据文件是工作目录下的 `data/progress.json`，可用 `DATA_DIR` 修改目录。单个进程内加锁并原子替换文件。多窗口同时修改时，过期请求会被拒绝并同步最新进度。迁移时停止写入，备份该文件，恢复到新实例的数据目录并赋予服务用户读写权限，再启动。没有注册、多用户隔离或多实例数据库功能。练习中断时已提交的答案会保留，本轮未答题目在重新开始时重抽。
+默认数据文件是工作目录下的 `data/progress.json`，账号文件为同目录的 `auth.json`，可用 `DATA_DIR` 修改目录。单个进程内加锁并原子替换文件。多窗口同时修改时，过期请求会被拒绝并同步最新进度。迁移时停止写入，同时备份这两个文件，恢复到新实例的数据目录并赋予服务用户读写权限（`auth.json` 保持 0600），再启动；也可以不迁移账号文件，启动后重新运行 `set-auth` 命令设置新账号。没有注册、多用户隔离或多实例数据库功能。练习中断时已提交的答案会保留，本轮未答题目在重新开始时重抽。
 
 ## 词表与开发
 
