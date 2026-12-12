@@ -1,0 +1,8 @@
+*
+!go.mod
+!main.go
+!main_test.go
+!words.json
+!web/
+!web/**
+!pronunciation.json

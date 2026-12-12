@@ -1,0 +1,6 @@
+/data/
+/tmp/
+/dist/
+.env
+/ciyu
+.DS_Store

@@ -1,0 +1,4002 @@
+{
+  "according to": {
+    "us": "əˈkɔrdɪŋ tuː",
+    "uk": "əˈkɔːdɪŋ tuː"
+  },
+  "increase": {
+    "us": "ɪnˈkriːs",
+    "uk": "ɪnˈkriːs"
+  },
+  "benefit": {
+    "us": "ˈbɛnəfɪt",
+    "uk": "ˈbɛnɪfɪt"
+  },
+  "while": {
+    "us": "waɪl",
+    "uk": "waɪl"
+  },
+  "reduce": {
+    "us": "rɪˈduːs",
+    "uk": "rɪˈdjuːs"
+  },
+  "require": {
+    "us": "rɪˈkwaɪɚ",
+    "uk": "rɪˈkwaɪə"
+  },
+  "concern": {
+    "us": "kənˈsɝn",
+    "uk": "kənˈsɜːn"
+  },
+  "however": {
+    "us": "ˌhaʊˈɛvɚ",
+    "uk": "haʊˈɛvə"
+  },
+  "despite": {
+    "us": "dɪˈspaɪt",
+    "uk": "dɪˈspaɪt"
+  },
+  "suggest": {
+    "us": "səɡˈdʒɛst",
+    "uk": "səˈdʒɛst"
+  },
+  "support": {
+    "us": "səˈpɔrt",
+    "uk": "səˈpɔːt"
+  },
+  "measure": {
+    "us": "ˈmɛʒɚ",
+    "uk": "ˈmɛʒə"
+  },
+  "provide": {
+    "us": "prəˈvaɪd",
+    "uk": "prəˈvaɪd"
+  },
+  "improve": {
+    "us": "ɪmˈpruːv",
+    "uk": "ɪmˈpruːv"
+  },
+  "likely": {
+    "us": "ˈlaɪkli",
+    "uk": "ˈlaɪkli"
+  },
+  "lack": {
+    "us": "læk",
+    "uk": "læk"
+  },
+  "challenge": {
+    "us": "ˈtʃæləndʒ",
+    "uk": "ˈtʃælɪndʒ"
+  },
+  "protect": {
+    "us": "prəˈtɛkt",
+    "uk": "prəˈtɛkt"
+  },
+  "allow": {
+    "us": "əˈlaʊ",
+    "uk": "əˈlaʊ"
+  },
+  "compare": {
+    "us": "kəmˈpɛr",
+    "uk": "kəmˈpeə"
+  },
+  "remain": {
+    "us": "rɪˈmeɪn",
+    "uk": "rɪˈmeɪn"
+  },
+  "change": {
+    "us": "tʃeɪndʒ",
+    "uk": "tʃeɪndʒ"
+  },
+  "local": {
+    "us": "ˈloʊkəl",
+    "uk": "ˈləʊkəl"
+  },
+  "critical": {
+    "us": "ˈkrɪtɪkəl",
+    "uk": "ˈkrɪtɪkəl"
+  },
+  "cause": {
+    "us": "kɔz",
+    "uk": "kɔːz"
+  },
+  "cost": {
+    "us": "kɔst",
+    "uk": "kɒst"
+  },
+  "identify": {
+    "us": "aɪˈdɛntəˌfaɪ",
+    "uk": "aɪˈdɛntɪˌfaɪ"
+  },
+  "impact": {
+    "us": "ˈɪmpækt",
+    "uk": "ˈɪmpækt"
+  },
+  "practice": {
+    "us": "ˈpræktɪs",
+    "uk": "ˈpræktɪs"
+  },
+  "affect": {
+    "us": "əˈfɛkt",
+    "uk": "əˈfɛkt"
+  },
+  "intend": {
+    "us": "ˌɪnˈtɛnd",
+    "uk": "ɪnˈtɛnd"
+  },
+  "infer": {
+    "us": "ˌɪnˈfɝ",
+    "uk": "ɪnˈfɜː"
+  },
+  "factor": {
+    "us": "ˈfæktɚ",
+    "uk": "ˈfæktə"
+  },
+  "decline": {
+    "us": "dɪˈklaɪn",
+    "uk": "dɪˈklaɪn"
+  },
+  "economic": {
+    "us": "ˌɛkəˈnɑmɪk",
+    "uk": "ˌiːkəˈnɒmɪk"
+  },
+  "argue": {
+    "us": "ˈɑrɡjuː",
+    "uk": "ˈɑːɡjuː"
+  },
+  "boost": {
+    "us": "buːst",
+    "uk": "buːst"
+  },
+  "valuable": {
+    "us": "ˈvæljəbəl",
+    "uk": "ˈvæljuːəbəl"
+  },
+  "rather than": {
+    "us": "ˈræðɚ ðæn",
+    "uk": "ˈrɑːðə ðæn"
+  },
+  "role": {
+    "us": "roʊl",
+    "uk": "rəʊl"
+  },
+  "unless": {
+    "us": "ənˈlɛs",
+    "uk": "ʌnˈlɛs"
+  },
+  "although": {
+    "us": "ˌɔlˈðoʊ",
+    "uk": "ɒlˈðəʊ"
+  },
+  "evidence": {
+    "us": "ˈɛvədəns",
+    "uk": "ˈɛvɪdəns"
+  },
+  "attention": {
+    "us": "əˈtɛnʃən",
+    "uk": "əˈtɛnʃən"
+  },
+  "experience": {
+    "us": "ɪkˈspɪriːəns",
+    "uk": "ɛksˈpiərɪəns"
+  },
+  "indicate": {
+    "us": "ˈɪndəˌkeɪt",
+    "uk": "ˈɪndɪkeɪt"
+  },
+  "focus": {
+    "us": "ˈfoʊkəs",
+    "uk": "ˈfəʊkəs"
+  },
+  "address": {
+    "us": "əˈdrɛs",
+    "uk": "əˈdrɛs"
+  },
+  "response": {
+    "us": "rɪˈspɑns",
+    "uk": "rɪsˈpɒns"
+  },
+  "major": {
+    "us": "ˈmeɪdʒɚ",
+    "uk": "ˈmeɪdʒə"
+  },
+  "illustrate": {
+    "us": "ˈɪləˌstreɪt",
+    "uk": "ˈɪləstreɪt"
+  },
+  "emphasize": {
+    "us": "ˈɛmfəsaɪz",
+    "uk": "ˈɛmfəsaɪz"
+  },
+  "profit": {
+    "us": "ˈprɑfɪt",
+    "uk": "ˈprɒfɪt"
+  },
+  "note": {
+    "us": "noʊt",
+    "uk": "nəʊt"
+  },
+  "maintain": {
+    "us": "meɪnˈteɪn",
+    "uk": "meɪnˈteɪn"
+  },
+  "mention": {
+    "us": "ˈmɛnʃən",
+    "uk": "ˈmɛnʃən"
+  },
+  "effort": {
+    "us": "ˈɛfɚt",
+    "uk": "ˈɛfət"
+  },
+  "reveal": {
+    "us": "rɪˈviːl",
+    "uk": "rɪˈviːl"
+  },
+  "approach": {
+    "us": "əˈproʊtʃ",
+    "uk": "əˈprəʊtʃ"
+  },
+  "fail": {
+    "us": "feɪl",
+    "uk": "feɪl"
+  },
+  "yet": {
+    "us": "jɛt",
+    "uk": "jɛt"
+  },
+  "ensure": {
+    "us": "ɪnˈʃʊr",
+    "uk": "ɛnˈʃɔː"
+  },
+  "promote": {
+    "us": "prəˈmoʊt",
+    "uk": "prəˈməʊt"
+  },
+  "demand": {
+    "us": "dɪˈmænd",
+    "uk": "dɪˈmɑːnd"
+  },
+  "crisis": {
+    "us": "ˈkraɪsəs",
+    "uk": "ˈkraɪsɪs"
+  },
+  "burden": {
+    "us": "ˈbɝdən",
+    "uk": "ˈbɜːdən"
+  },
+  "include": {
+    "us": "ˌɪnˈkluːd",
+    "uk": "ɪnˈkluːd"
+  },
+  "cite": {
+    "us": "saɪt",
+    "uk": "saɪt"
+  },
+  "purpose": {
+    "us": "ˈpɝpəs",
+    "uk": "ˈpɜːpəs"
+  },
+  "value": {
+    "us": "ˈvæljuː",
+    "uk": "ˈvæljuː"
+  },
+  "involve": {
+    "us": "ˌɪnˈvɑlv",
+    "uk": "ɪnˈvɒlv"
+  },
+  "though": {
+    "us": "ðoʊ",
+    "uk": "ðəʊ"
+  },
+  "issue": {
+    "us": "ˈɪʃuː",
+    "uk": "ˈɪʃuː"
+  },
+  "threat": {
+    "us": "θrɛt",
+    "uk": "θrɛt"
+  },
+  "significant": {
+    "us": "sɪɡˈnɪfɪkənt",
+    "uk": "sɪɡˈnɪfɪkənt"
+  },
+  "avoid": {
+    "us": "əˈvɔɪd",
+    "uk": "əˈvɔɪd"
+  },
+  "positive": {
+    "us": "ˈpɑzətɪv",
+    "uk": "ˈpɒzɪtɪv"
+  },
+  "imply": {
+    "us": "ˌɪmˈplaɪ",
+    "uk": "ɪmˈplaɪ"
+  },
+  "share": {
+    "us": "ʃɛr",
+    "uk": "ˈʃeə"
+  },
+  "rise": {
+    "us": "raɪz",
+    "uk": "raɪz"
+  },
+  "current": {
+    "us": "ˈkɝənt",
+    "uk": "ˈkʌrənt"
+  },
+  "attitude": {
+    "us": "ˈætəˌtuːd",
+    "uk": "ˈætɪtjuːd"
+  },
+  "sensitive": {
+    "us": "ˈsɛnsɪtɪv",
+    "uk": "ˈsɛnsɪtɪv"
+  },
+  "specific": {
+    "us": "spəˈsɪfɪk",
+    "uk": "spəˈsɪfɪk"
+  },
+  "replace": {
+    "us": "rɪˈpleɪs",
+    "uk": "rɪˈpleɪs"
+  },
+  "system": {
+    "us": "ˈsɪstəm",
+    "uk": "ˈsɪstəm"
+  },
+  "result": {
+    "us": "rɪˈzʌlt",
+    "uk": "rɪˈzʌlt"
+  },
+  "protection": {
+    "us": "prəˈtɛkʃən",
+    "uk": "prəˈtɛkʃən"
+  },
+  "essential": {
+    "us": "iːˈsɛnʃəl",
+    "uk": "ɪˈsɛnʃəl"
+  },
+  "connect": {
+    "us": "kəˈnɛkt",
+    "uk": "kəˈnɛkt"
+  },
+  "price": {
+    "us": "praɪs",
+    "uk": "praɪs"
+  },
+  "outcome": {
+    "us": "ˈaʊtˌkʌm",
+    "uk": "ˈaʊtkʌm"
+  },
+  "analyze": {
+    "us": "ˈænəlaɪz",
+    "uk": "ˈænəlaɪz"
+  },
+  "control": {
+    "us": "kənˈtroʊl",
+    "uk": "kənˈtrəʊl"
+  },
+  "community": {
+    "us": "kəmˈjuːnɪti",
+    "uk": "kəmˈjuːnɪˌti"
+  },
+  "supply": {
+    "us": "səˈplaɪ",
+    "uk": "səˈplaɪ"
+  },
+  "popular": {
+    "us": "ˈpɑpjəlɚ",
+    "uk": "ˈpɒpjʊlə"
+  },
+  "shortage": {
+    "us": "ˈʃɔrtɪdʒ",
+    "uk": "ˈʃɔːtɪdʒ"
+  },
+  "reason": {
+    "us": "ˈriːzən",
+    "uk": "ˈriːzən"
+  },
+  "reward": {
+    "us": "rɪˈwɔrd",
+    "uk": "rɪˈwɔːd"
+  },
+  "secure": {
+    "us": "sɪkˈjʊr",
+    "uk": "sɪˈkjɔː"
+  },
+  "still": {
+    "us": "stɪl",
+    "uk": "stɪl"
+  },
+  "produce": {
+    "us": "ˈproʊduːs",
+    "uk": "ˈprɒdjuːs"
+  },
+  "performance": {
+    "us": "pɚˈfɔrməns",
+    "uk": "pəˈfɔːməns"
+  },
+  "growth": {
+    "us": "ɡroʊθ",
+    "uk": "ɡrəʊθ"
+  },
+  "necessary": {
+    "us": "ˈnɛsəˌsɛri",
+    "uk": "ˈnɛsəsəri"
+  },
+  "economy": {
+    "us": "ɪˈkɑnəmi",
+    "uk": "ɪˈkɒnəmi"
+  },
+  "willing": {
+    "us": "ˈwɪlɪŋ",
+    "uk": "ˈwɪlɪŋ"
+  },
+  "hardly": {
+    "us": "ˈhɑrdli",
+    "uk": "ˈhɑːdli"
+  },
+  "tackle": {
+    "us": "ˈtækəl",
+    "uk": "ˈtækəl"
+  },
+  "harm": {
+    "us": "hɑrm",
+    "uk": "hɑːm"
+  },
+  "effect": {
+    "us": "ɪˈfɛkt",
+    "uk": "ɪˈfɛkt"
+  },
+  "instead": {
+    "us": "ˌɪnˈstɛd",
+    "uk": "ɪnsˈtɛd"
+  },
+  "function": {
+    "us": "ˈfʌŋkʃən",
+    "uk": "ˈfʌŋkʃən"
+  },
+  "survey": {
+    "us": "ˈsɝveɪ",
+    "uk": "ˈsɜːveɪ"
+  },
+  "title": {
+    "us": "ˈtaɪtəl",
+    "uk": "ˈtaɪtəl"
+  },
+  "financial": {
+    "us": "faɪˈnænʃəl",
+    "uk": "faɪˈnænʃəl"
+  },
+  "extend": {
+    "us": "ɪkˈstɛnd",
+    "uk": "ɛksˈtɛnd"
+  },
+  "contrast": {
+    "us": "kənˈtræst",
+    "uk": "kənˈtrɑːst"
+  },
+  "weaken": {
+    "us": "ˈwiːkən",
+    "uk": "ˈwiːkən"
+  },
+  "revenue": {
+    "us": "ˈrɛvəˌnuː",
+    "uk": "ˈrɛvənjuː"
+  },
+  "priority": {
+    "us": "praɪˈɔrəti",
+    "uk": "praɪˈɒrɪti"
+  },
+  "convey": {
+    "us": "kənˈveɪ",
+    "uk": "kənˈveɪ"
+  },
+  "without": {
+    "us": "wɪˈðaʊt",
+    "uk": "wɪˈðaʊt"
+  },
+  "reliance": {
+    "us": "rɪˈlaɪəns",
+    "uk": "rɪˈlaɪəns"
+  },
+  "unlikely": {
+    "us": "ʌnˈlaɪkli",
+    "uk": "ʌnˈlaɪkli"
+  },
+  "rely on": {
+    "us": "rɪˈlaɪ ɑn",
+    "uk": "rɪˈlaɪ ɒn"
+  },
+  "situation": {
+    "us": "ˌsɪtʃuːˈeɪʃən",
+    "uk": "ˌsɪtʃuˈːeɪʃən"
+  },
+  "influence": {
+    "us": "ˈɪnfluːəns",
+    "uk": "ˈɪnfluːəns"
+  },
+  "multiple": {
+    "us": "ˈmʌltəpəl",
+    "uk": "ˈmʌltɪpəl"
+  },
+  "raise": {
+    "us": "reɪz",
+    "uk": "reɪz"
+  },
+  "follow": {
+    "us": "ˈfɑloʊ",
+    "uk": "ˈfɒləʊ"
+  },
+  "mainly": {
+    "us": "ˈmeɪnli",
+    "uk": "ˈmeɪnli"
+  },
+  "common": {
+    "us": "ˈkɑmən",
+    "uk": "ˈkɒmən"
+  },
+  "environment": {
+    "us": "ɪnˈvaɪrənmənt",
+    "uk": "ɛnˈvaɪrənmənt"
+  },
+  "finding": {
+    "us": "ˈfaɪndɪŋ",
+    "uk": "ˈfaɪndɪŋ"
+  },
+  "goal": {
+    "us": "ɡoʊl",
+    "uk": "ɡəʊl"
+  },
+  "expand": {
+    "us": "ɪkˈspænd",
+    "uk": "ɛksˈpænd"
+  },
+  "recognize": {
+    "us": "ˈrɛkəɡnaɪz",
+    "uk": "ˈrɛkəɡnaɪz"
+  },
+  "access": {
+    "us": "ˈækˌsɛs",
+    "uk": "ˈæksɛs"
+  },
+  "solution": {
+    "us": "səˈluːʃən",
+    "uk": "səˈluːʃən"
+  },
+  "reflect": {
+    "us": "rɪˈflɛkt",
+    "uk": "rɪˈflɛkt"
+  },
+  "enhance": {
+    "us": "ɛnˈhæns",
+    "uk": "ɛnˈhɑːns"
+  },
+  "tough": {
+    "us": "tʌf",
+    "uk": "tʌf"
+  },
+  "assess": {
+    "us": "əˈsɛs",
+    "uk": "əˈsɛs"
+  },
+  "against": {
+    "us": "əˈɡɛnst",
+    "uk": "əˈɡɛnst"
+  },
+  "negative": {
+    "us": "ˈnɛɡətɪv",
+    "uk": "ˈnɛɡətɪv"
+  },
+  "term": {
+    "us": "tɝm",
+    "uk": "tɜːm"
+  },
+  "prevent": {
+    "us": "prɪˈvɛnt",
+    "uk": "prɪˈvɛnt"
+  },
+  "risk": {
+    "us": "rɪsk",
+    "uk": "rɪsk"
+  },
+  "capture": {
+    "us": "ˈkæptʃɚ",
+    "uk": "ˈkæptʃə"
+  },
+  "responsible": {
+    "us": "riːˈspɑnsəbəl",
+    "uk": "rɪsˈpɒnsəbəl"
+  },
+  "even": {
+    "us": "ˈiːvɪn",
+    "uk": "ˈiːvən"
+  },
+  "technology": {
+    "us": "tɛkˈnɑlədʒi",
+    "uk": "tɛkˈnɒlədʒi"
+  },
+  "present": {
+    "us": "prɪˈzɛnt",
+    "uk": "prɪˈzɛnt"
+  },
+  "lead to": {
+    "us": "liːd tuː",
+    "uk": "liːd tuː"
+  },
+  "interest": {
+    "us": "ˈɪntrəst",
+    "uk": "ˈɪntrəst"
+  },
+  "condition": {
+    "us": "kənˈdɪʃən",
+    "uk": "kənˈdɪʃən"
+  },
+  "limited": {
+    "us": "ˈlɪmɪtɪd",
+    "uk": "ˈlɪmɪtɪd"
+  },
+  "expect": {
+    "us": "ɪkˈspɛkt",
+    "uk": "ɛksˈpɛkt"
+  },
+  "define": {
+    "us": "dɪˈfaɪn",
+    "uk": "dɪˈfaɪn"
+  },
+  "inevitable": {
+    "us": "ˌɪˈnɛvətəbəl",
+    "uk": "ɪˈnɛvɪtəbəl"
+  },
+  "career": {
+    "us": "kɚˈɪr",
+    "uk": "kəˈriə"
+  },
+  "suffer": {
+    "us": "ˈsʌfɚ",
+    "uk": "ˈsʌfə"
+  },
+  "once": {
+    "us": "wʌns",
+    "uk": "wɒns"
+  },
+  "adopt": {
+    "us": "əˈdɑpt",
+    "uk": "əˈdɒpt"
+  },
+  "review": {
+    "us": "rɪˈvjuː",
+    "uk": "rɪˈvjuː"
+  },
+  "respond": {
+    "us": "rɪˈspɑnd",
+    "uk": "rɪsˈpɒnd"
+  },
+  "policy": {
+    "us": "ˈpɑləsi",
+    "uk": "ˈpɒlɪsi"
+  },
+  "contribution": {
+    "us": "ˌkɑntrəbˈjuːʃən",
+    "uk": "ˌkɒntrɪˈbjuːʃən"
+  },
+  "damage": {
+    "us": "ˈdæmɪdʒ",
+    "uk": "ˈdæmɪdʒ"
+  },
+  "management": {
+    "us": "ˈmænɪdʒmənt",
+    "uk": "ˈmænɪdʒmənt"
+  },
+  "future": {
+    "us": "ˈfjuːtʃɚ",
+    "uk": "ˈfjuːtʃə"
+  },
+  "regulation": {
+    "us": "ˌrɛɡjəˈleɪʃən",
+    "uk": "ˌrɛɡjuːˈleɪʃən"
+  },
+  "force": {
+    "us": "fɔrs",
+    "uk": "fɔːs"
+  },
+  "authority": {
+    "us": "əˈθɔrəti",
+    "uk": "əˈθɒrɪˌti"
+  },
+  "employ": {
+    "us": "ɪmˈplɔɪ",
+    "uk": "ɛmˈplɔɪ"
+  },
+  "available": {
+    "us": "əˈveɪləbəl",
+    "uk": "əˈveɪləbəl"
+  },
+  "development": {
+    "us": "dɪˈvɛləpmənt",
+    "uk": "dɪˈvɛləpmənt"
+  },
+  "quality": {
+    "us": "ˈkwɑləti",
+    "uk": "ˈkwɒlɪti"
+  },
+  "due to": {
+    "us": "duː tuː",
+    "uk": "djuː tuː"
+  },
+  "productivity": {
+    "us": "ˌproʊdəkˈtɪvɪti",
+    "uk": "ˌprɒdəkˈtɪvɪti"
+  },
+  "efficiency": {
+    "us": "ɪˈfɪʃənsi",
+    "uk": "ɪˈfɪʃənsi"
+  },
+  "inadequate": {
+    "us": "ˌɪˈnædəkwət",
+    "uk": "ɪˈnædɪkwət"
+  },
+  "deny": {
+    "us": "dɪˈnaɪ",
+    "uk": "dɪˈnaɪ"
+  },
+  "area": {
+    "us": "ˈɛriːə",
+    "uk": "ˈeəriə"
+  },
+  "strategy": {
+    "us": "ˈstrætədʒi",
+    "uk": "ˈstrætədʒi"
+  },
+  "sustainable": {
+    "us": "səˈsteɪnəbəl",
+    "uk": "səsˈteɪnəbəl"
+  },
+  "further": {
+    "us": "ˈfɝðɚ",
+    "uk": "ˈfɜːðə"
+  },
+  "process": {
+    "us": "ˈprɑsɛs",
+    "uk": "ˈprəʊsɛs"
+  },
+  "institution": {
+    "us": "ˌɪnstɪˈtuːʃən",
+    "uk": "ˌɪnstɪˈtjuːʃən"
+  },
+  "preserve": {
+    "us": "prɪˈzɝv",
+    "uk": "prɪˈsɜːv"
+  },
+  "innovation": {
+    "us": "ˌɪnoʊˈveɪʃən",
+    "uk": "ˌɪnəˈveɪʃən"
+  },
+  "contribute": {
+    "us": "kənˈtrɪbjuːt",
+    "uk": "ˈkɒntrɪbjuːt"
+  },
+  "memory": {
+    "us": "ˈmɛmɚi",
+    "uk": "ˈmɛməri"
+  },
+  "trait": {
+    "us": "treɪt",
+    "uk": "treɪt"
+  },
+  "detect": {
+    "us": "dɪˈtɛkt",
+    "uk": "dɪˈtɛkt"
+  },
+  "target": {
+    "us": "ˈtɑrɡət",
+    "uk": "ˈtɑːɡɪt"
+  },
+  "opportunity": {
+    "us": "ˌɑpɚˈtuːnəti",
+    "uk": "ɒpəˈtjuːnɪti"
+  },
+  "contribute to": {
+    "us": "kənˈtrɪbjuːt tuː",
+    "uk": "kənˈtrɪbjuːt tuː"
+  },
+  "improvement": {
+    "us": "ˌɪmˈpruːvmənt",
+    "uk": "ɪmˈpruːvmənt"
+  },
+  "opinion": {
+    "us": "əˈpɪnjən",
+    "uk": "əˈpɪniən"
+  },
+  "otherwise": {
+    "us": "ˈʌðɚˌwaɪz",
+    "uk": "ˈʌðəwaɪz"
+  },
+  "therefore": {
+    "us": "ˈðɛrˌfɔr",
+    "uk": "ˈðeəfɔː"
+  },
+  "subject": {
+    "us": "səbˈdʒɛkt",
+    "uk": "səbˈdʒɛkt"
+  },
+  "credit": {
+    "us": "ˈkrɛdɪt",
+    "uk": "ˈkrɛdɪt"
+  },
+  "limit": {
+    "us": "ˈlɪmət",
+    "uk": "ˈlɪmɪt"
+  },
+  "controversial": {
+    "us": "ˌkɑntrəˈvɝʃəl",
+    "uk": "ˌkɒntrəˈvɜːʃəl"
+  },
+  "reluctant": {
+    "us": "rɪˈlʌktənt",
+    "uk": "rɪˈlʌktənt"
+  },
+  "behavior": {
+    "us": "bɪˈheɪvjɚ",
+    "uk": "bɪˈheɪvjə"
+  },
+  "intelligence": {
+    "us": "ˌɪnˈtɛlədʒəns",
+    "uk": "ɪnˈtɛlɪdʒəns"
+  },
+  "status": {
+    "us": "ˈstætəs",
+    "uk": "ˈsteɪtəs"
+  },
+  "depend on": {
+    "us": "dɪˈpɛnd ɑn",
+    "uk": "dɪˈpɛnd ɒn"
+  },
+  "doubt": {
+    "us": "daʊt",
+    "uk": "daʊt"
+  },
+  "pressure": {
+    "us": "ˈprɛʃɚ",
+    "uk": "ˈprɛʃə"
+  },
+  "eliminate": {
+    "us": "ɪˈlɪməˌneɪt",
+    "uk": "ɪˈlɪmɪˌneɪt"
+  },
+  "bias": {
+    "us": "ˈbaɪəs",
+    "uk": "ˈbaɪəs"
+  },
+  "feature": {
+    "us": "ˈfiːtʃɚ",
+    "uk": "ˈfiːtʃə"
+  },
+  "tax": {
+    "us": "tæks",
+    "uk": "tæks"
+  },
+  "optimistic": {
+    "us": "ˌɑptəˈmɪstɪk",
+    "uk": "ˌɒptɪˈmɪstɪk"
+  },
+  "customer": {
+    "us": "ˈkʌstəmɚ",
+    "uk": "ˈkʌstəmə"
+  },
+  "adapt": {
+    "us": "əˈdæpt",
+    "uk": "əˈdæpt"
+  },
+  "question": {
+    "us": "ˈkwɛstʃən",
+    "uk": "ˈkwɛstʃən"
+  },
+  "conclude": {
+    "us": "kənˈkluːd",
+    "uk": "kənˈkluːd"
+  },
+  "predict": {
+    "us": "prɪˈdɪkt",
+    "uk": "prɪˈdɪkt"
+  },
+  "challenging": {
+    "us": "ˈtʃæləndʒɪŋ",
+    "uk": "ˈtʃælɪndʒɪŋ"
+  },
+  "agree": {
+    "us": "əˈɡriː",
+    "uk": "əˈɡriː"
+  },
+  "gain": {
+    "us": "ɡeɪn",
+    "uk": "ɡeɪn"
+  },
+  "charge": {
+    "us": "tʃɑrdʒ",
+    "uk": "tʃɑːdʒ"
+  },
+  "serve": {
+    "us": "sɝv",
+    "uk": "sɜːv"
+  },
+  "example": {
+    "us": "ɪɡˈzæmpəl",
+    "uk": "ɛɡˈzɑːmpəl"
+  },
+  "bill": {
+    "us": "bɪl",
+    "uk": "bɪl"
+  },
+  "illegal": {
+    "us": "ˌɪˈliːɡəl",
+    "uk": "ɪˈliːɡəl"
+  },
+  "concerned": {
+    "us": "kənˈsɝnd",
+    "uk": "kənˈsɜːnd"
+  },
+  "reality": {
+    "us": "riˈæləti",
+    "uk": "rɪˈælɪti"
+  },
+  "convenience": {
+    "us": "kənˈviːnjəns",
+    "uk": "kənˈviːnɪəns"
+  },
+  "possibility": {
+    "us": "ˌpɑsəˈbɪləˌtiː",
+    "uk": "ˌpɒsəˈbɪlɪti"
+  },
+  "preference": {
+    "us": "ˈprɛfɚəns",
+    "uk": "ˈprɛfrəns"
+  },
+  "decision": {
+    "us": "dɪˈsɪʒən",
+    "uk": "dɪˈsɪʒən"
+  },
+  "human": {
+    "us": "ˈhjuːmən",
+    "uk": "ˈhjuːmən"
+  },
+  "uncertain": {
+    "us": "ʌnˈsɝtən",
+    "uk": "ʌnˈsɜːtən"
+  },
+  "regulate": {
+    "us": "ˈrɛɡjəˌleɪt",
+    "uk": "ˈrɛɡjuːleɪt"
+  },
+  "permission": {
+    "us": "pɚˈmɪʃən",
+    "uk": "pəˈmɪʃən"
+  },
+  "disagree": {
+    "us": "dɪsəˈɡriː",
+    "uk": "ˌdɪsəˈɡriː"
+  },
+  "anxiety": {
+    "us": "æŋˈzaɪəti",
+    "uk": "æŋˈzaɪəti"
+  },
+  "restrict": {
+    "us": "riːˈstrɪkt",
+    "uk": "rɪsˈtrɪkt"
+  },
+  "invest": {
+    "us": "ˌɪnˈvɛst",
+    "uk": "ɪnˈvɛst"
+  },
+  "income": {
+    "us": "ˈɪnˌkʌm",
+    "uk": "ˈɪnkʌm"
+  },
+  "capacity": {
+    "us": "kəˈpæsɪti",
+    "uk": "kəˈpæsɪti"
+  },
+  "level": {
+    "us": "ˈlɛvəl",
+    "uk": "ˈlɛvəl"
+  },
+  "natural": {
+    "us": "ˈnætʃɚəl",
+    "uk": "ˈnætʃərəl"
+  },
+  "business": {
+    "us": "ˈbɪznɪs",
+    "uk": "ˈbɪznəs"
+  },
+  "objective": {
+    "us": "əbˈdʒɛktɪv",
+    "uk": "ɒbˈdʒɛktɪv"
+  },
+  "opposition": {
+    "us": "ˌɑpəˈzɪʃən",
+    "uk": "ˌɒpəˈzɪʃən"
+  },
+  "perspective": {
+    "us": "pɚˈspɛktɪv",
+    "uk": "pəsˈpɛktɪv"
+  },
+  "trouble": {
+    "us": "ˈtrʌbəl",
+    "uk": "ˈtrʌbəl"
+  },
+  "insight": {
+    "us": "ˈɪnˌsaɪt",
+    "uk": "ˈɪnsaɪt"
+  },
+  "ignore": {
+    "us": "ˌɪɡˈnɔr",
+    "uk": "ɪɡˈnɔː"
+  },
+  "special": {
+    "us": "ˈspɛʃəl",
+    "uk": "ˈspɛʃəl"
+  },
+  "poor": {
+    "us": "puːr",
+    "uk": "pɔː"
+  },
+  "obtain": {
+    "us": "əbˈteɪn",
+    "uk": "ɒbˈteɪn"
+  },
+  "advice": {
+    "us": "ədˈvaɪs",
+    "uk": "ədˈvaɪs"
+  },
+  "initially": {
+    "us": "ˌɪˈnɪʃəli",
+    "uk": "ɪˈnɪʃəˌli"
+  },
+  "wellbeing": {
+    "us": "ˌwɛlˈbiːɪŋ",
+    "uk": "ˌwɛlˈbiːɪŋ"
+  },
+  "upgrade": {
+    "us": "ʌpˈɡreɪd",
+    "uk": "ʌpˈɡreɪd"
+  },
+  "public": {
+    "us": "ˈpʌblɪk",
+    "uk": "ˈpʌblɪk"
+  },
+  "advance": {
+    "us": "ədˈvæns",
+    "uk": "ədˈvæns"
+  },
+  "existing": {
+    "us": "ɪɡˈzɪstɪŋ",
+    "uk": "ɛɡˈzɪstɪŋ"
+  },
+  "determine": {
+    "us": "dɪˈtɝmən",
+    "uk": "dɪˈtɜːmɪn"
+  },
+  "view": {
+    "us": "vjuː",
+    "uk": "vjuː"
+  },
+  "delay": {
+    "us": "dɪˈleɪ",
+    "uk": "dɪˈleɪ"
+  },
+  "image": {
+    "us": "ˈɪmɪdʒ",
+    "uk": "ˈɪmɪdʒ"
+  },
+  "research": {
+    "us": "ˈriːsɝtʃ",
+    "uk": "rɪˈsɜːtʃ"
+  },
+  "competition": {
+    "us": "ˌkɑmpəˈtɪʃən",
+    "uk": "ˌkɒmpəˈtɪʃən"
+  },
+  "mental": {
+    "us": "ˈmɛntəl",
+    "uk": "ˈmɛntəl"
+  },
+  "favor": {
+    "us": "ˈfeɪvɚ",
+    "uk": "ˈfeɪvə"
+  },
+  "sponsor": {
+    "us": "ˈspɑnsɚ",
+    "uk": "ˈspɒnsə"
+  },
+  "record": {
+    "us": "ˈrɛkɚd",
+    "uk": "ˈrɛkɔːd"
+  },
+  "digital": {
+    "us": "ˈdɪdʒɪtəl",
+    "uk": "ˈdɪdʒɪtəl"
+  },
+  "loss": {
+    "us": "lɔs",
+    "uk": "lɒs"
+  },
+  "advisable": {
+    "us": "ədˈvaɪzəbəl",
+    "uk": "ədˈvaɪzəbəl"
+  },
+  "difficult": {
+    "us": "ˈdɪfəkəlt",
+    "uk": "ˈdɪfɪkəlt"
+  },
+  "massive": {
+    "us": "ˈmæsɪv",
+    "uk": "ˈmæsɪv"
+  },
+  "beyond": {
+    "us": "bɪˈɔnd",
+    "uk": "bɪˈjɒnd"
+  },
+  "period": {
+    "us": "ˈpɪriːəd",
+    "uk": "ˈpiərɪəd"
+  },
+  "such as": {
+    "us": "sʌtʃ æz",
+    "uk": "sʌtʃ æz"
+  },
+  "service": {
+    "us": "ˈsɝvɪs",
+    "uk": "ˈsɜːvɪs"
+  },
+  "offer": {
+    "us": "ˈɔfɚ",
+    "uk": "ˈɒfə"
+  },
+  "describe": {
+    "us": "dɪsˈkraɪb",
+    "uk": "dɪsˈkraɪb"
+  },
+  "draw": {
+    "us": "drɔ",
+    "uk": "drɔː"
+  },
+  "prioritize": {
+    "us": "praɪˈɔrətaɪz",
+    "uk": "praɪˈɒrətaɪz"
+  },
+  "emotional": {
+    "us": "ɪˈmoʊʃənəl",
+    "uk": "ɪˈməʊʃənəl"
+  },
+  "summarize": {
+    "us": "ˈsʌməraɪz",
+    "uk": "ˈsʌməraɪz"
+  },
+  "trend": {
+    "us": "trɛnd",
+    "uk": "trɛnd"
+  },
+  "return": {
+    "us": "rɪˈtɝn",
+    "uk": "rɪˈtɜːn"
+  },
+  "differ": {
+    "us": "ˈdɪfɚ",
+    "uk": "ˈdɪfə"
+  },
+  "national": {
+    "us": "ˈnæʃnəl",
+    "uk": "ˈnæʃənəl"
+  },
+  "assume": {
+    "us": "əˈsuːm",
+    "uk": "əˈsuːm"
+  },
+  "temperature": {
+    "us": "ˈtɛmprətʃɚ",
+    "uk": "ˈtɛmprətʃə"
+  },
+  "little": {
+    "us": "ˈlɪtəl",
+    "uk": "ˈlɪtəl"
+  },
+  "sell": {
+    "us": "sɛl",
+    "uk": "sɛl"
+  },
+  "advancement": {
+    "us": "ədˈvænsmənt",
+    "uk": "ədˈvænsmənt"
+  },
+  "gradually": {
+    "us": "ˈɡrædʒuːli",
+    "uk": "ˈɡrædʒuːəli"
+  },
+  "dismiss": {
+    "us": "dɪsˈmɪs",
+    "uk": "dɪsˈmɪs"
+  },
+  "choice": {
+    "us": "tʃɔɪs",
+    "uk": "tʃɔɪs"
+  },
+  "report": {
+    "us": "rɪˈpɔrt",
+    "uk": "rɪˈpɔːt"
+  },
+  "justify": {
+    "us": "ˈdʒʌstəˌfaɪ",
+    "uk": "ˈdʒʌstɪfaɪ"
+  },
+  "spot": {
+    "us": "spɑt",
+    "uk": "spɒt"
+  },
+  "potential": {
+    "us": "pəˈtɛnʃəl",
+    "uk": "pəˈtɛnʃəl"
+  },
+  "extra": {
+    "us": "ˈɛkstrə",
+    "uk": "ˈɛkstrə"
+  },
+  "refer to": {
+    "us": "rɪˈfɝ tuː",
+    "uk": "rɪˈfɜː tuː"
+  },
+  "prospect": {
+    "us": "ˈprɑspɛkt",
+    "uk": "ˈprɒspɛkt"
+  },
+  "standard": {
+    "us": "ˈstændɚd",
+    "uk": "ˈstændəd"
+  },
+  "government": {
+    "us": "ˈɡʌvɚnmənt",
+    "uk": "ˈɡʌvənmənt"
+  },
+  "conversation": {
+    "us": "ˌkɑnvɚˈseɪʃən",
+    "uk": "kɒnvəˈseɪʃən"
+  },
+  "investment": {
+    "us": "ˌɪnˈvɛstmənt",
+    "uk": "ɪnˈvɛstmənt"
+  },
+  "funding": {
+    "us": "ˈfʌndɪŋ",
+    "uk": "ˈfʌndɪŋ"
+  },
+  "alternative": {
+    "us": "ɔlˈtɝnətɪv",
+    "uk": "ɔːlˈtɜːnəˌtɪv"
+  },
+  "attract": {
+    "us": "əˈtrækt",
+    "uk": "əˈtrækt"
+  },
+  "incentive": {
+    "us": "ˌɪnˈsɛntɪv",
+    "uk": "ɪnˈsɛntɪv"
+  },
+  "firm": {
+    "us": "fɝm",
+    "uk": "fɜːm"
+  },
+  "generosity": {
+    "us": "ˌdʒɛnɚˈɑsəti",
+    "uk": "ˌdʒɛnəˈrɒsɪti"
+  },
+  "norm": {
+    "us": "nɔrm",
+    "uk": "nɔːm"
+  },
+  "coverage": {
+    "us": "ˈkʌvrɪdʒ",
+    "uk": "ˈkʌvərɪdʒ"
+  },
+  "less": {
+    "us": "lɛs",
+    "uk": "lɛs"
+  },
+  "appeal": {
+    "us": "əˈpiːl",
+    "uk": "əˈpiːl"
+  },
+  "signal": {
+    "us": "ˈsɪɡnəl",
+    "uk": "ˈsɪɡnəl"
+  },
+  "audience": {
+    "us": "ˈɔdiːəns",
+    "uk": "ˈɔːdiəns"
+  },
+  "represent": {
+    "us": "ˌrɛprɪˈzɛnt",
+    "uk": "ˌrɛprɪˈzɛnt"
+  },
+  "failure": {
+    "us": "ˈfeɪljɚ",
+    "uk": "ˈfeɪliə"
+  },
+  "curb": {
+    "us": "kɝb",
+    "uk": "kɜːb"
+  },
+  "resource": {
+    "us": "ˈriːsɔrs",
+    "uk": "rɪˈzɔːs"
+  },
+  "interaction": {
+    "us": "ˌɪntɚˈækʃən",
+    "uk": "ˌɪntəˈrækʃən"
+  },
+  "hit": {
+    "us": "hɪt",
+    "uk": "hɪt"
+  },
+  "convince": {
+    "us": "kənˈvɪns",
+    "uk": "kənˈvɪns"
+  },
+  "task": {
+    "us": "tæsk",
+    "uk": "tɑːsk"
+  },
+  "recognition": {
+    "us": "ˌrɛkɪɡˈnɪʃən",
+    "uk": "ˌrɛkəɡˈnɪʃən"
+  },
+  "trigger": {
+    "us": "ˈtrɪɡɚ",
+    "uk": "ˈtrɪɡə"
+  },
+  "design": {
+    "us": "dɪˈzaɪn",
+    "uk": "dɪˈzaɪn"
+  },
+  "account for": {
+    "us": "əˈkaʊnt fɔr",
+    "uk": "əˈkaʊnt fɔː"
+  },
+  "importance": {
+    "us": "ˌɪmˈpɔrtəns",
+    "uk": "ɪmˈpɔːtəns"
+  },
+  "aware": {
+    "us": "əˈwɛr",
+    "uk": "əˈweə"
+  },
+  "instead of": {
+    "us": "ɪnˈstɛd əv",
+    "uk": "ɪnˈstɛd əv"
+  },
+  "establish": {
+    "us": "ɪˈstæblɪʃ",
+    "uk": "ɪsˈtæblɪʃ"
+  },
+  "regret": {
+    "us": "rɪˈɡrɛt",
+    "uk": "rɪˈɡrɛt"
+  },
+  "consider": {
+    "us": "kənˈsɪdɚ",
+    "uk": "kənˈsɪdə"
+  },
+  "spend": {
+    "us": "spɛnd",
+    "uk": "spɛnd"
+  },
+  "external": {
+    "us": "ɪkˈstɝnəl",
+    "uk": "ɛksˈtɜːnəl"
+  },
+  "legislation": {
+    "us": "ˌlɛdʒəˈsleɪʃən",
+    "uk": "ˌlɛdʒɪsˈleɪʃən"
+  },
+  "possible": {
+    "us": "ˈpɑsəbəl",
+    "uk": "ˈpɒsəbəl"
+  },
+  "poorly": {
+    "us": "ˈpuːrli",
+    "uk": "ˈpɔːli"
+  },
+  "relevant": {
+    "us": "ˈrɛləvənt",
+    "uk": "ˈrɛlɪvənt"
+  },
+  "until": {
+    "us": "ənˈtɪl",
+    "uk": "ʌnˈtɪl"
+  },
+  "because": {
+    "us": "bɪˈkɑz",
+    "uk": "bɪˈkʌz"
+  },
+  "cheap": {
+    "us": "tʃiːp",
+    "uk": "tʃiːp"
+  },
+  "sign": {
+    "us": "saɪn",
+    "uk": "saɪn"
+  },
+  "pattern": {
+    "us": "ˈpætɚn",
+    "uk": "ˈpætən"
+  },
+  "neglect": {
+    "us": "nɪˈɡlɛkt",
+    "uk": "nɪˈɡlɛkt"
+  },
+  "highlight": {
+    "us": "ˈhaɪˌlaɪt",
+    "uk": "ˈhaɪlaɪt"
+  },
+  "imitation": {
+    "us": "ˌɪməˈteɪʃən",
+    "uk": "ˌɪmɪˈteɪʃən"
+  },
+  "awareness": {
+    "us": "əˈwɛrnəs",
+    "uk": "əˈweənəs"
+  },
+  "consequence": {
+    "us": "ˈkɑnsəkwəns",
+    "uk": "ˈkɒnsɪkwəns"
+  },
+  "dispute": {
+    "us": "dɪˈspjuːt",
+    "uk": "dɪsˈpjuːt"
+  },
+  "crash": {
+    "us": "kræʃ",
+    "uk": "kræʃ"
+  },
+  "develop": {
+    "us": "dɪˈvɛləp",
+    "uk": "dɪˈvɛləp"
+  },
+  "eventually": {
+    "us": "ɪˈvɛntʃəwəli",
+    "uk": "ɪˈvɛntʃuːəli"
+  },
+  "source": {
+    "us": "sɔrs",
+    "uk": "sɔːs"
+  },
+  "oppose": {
+    "us": "əˈpoʊz",
+    "uk": "əˈpəʊz"
+  },
+  "tend to": {
+    "us": "tɛnd tuː",
+    "uk": "tɛnd tuː"
+  },
+  "construction": {
+    "us": "kənˈstrʌkʃən",
+    "uk": "kənsˈtrʌkʃən"
+  },
+  "preservation": {
+    "us": "ˌprɛzɚˈveɪʃən",
+    "uk": "prɪsəˈveɪʃən"
+  },
+  "artifact": {
+    "us": "ˈɑrtɪfækt",
+    "uk": "ˈɑːtɪfækt"
+  },
+  "significance": {
+    "us": "sɪɡˈnɪfɪkəns",
+    "uk": "sɪɡˈnɪfɪkəns"
+  },
+  "necessity": {
+    "us": "nəˈsɛsɪti",
+    "uk": "nəˈsɛsɪti"
+  },
+  "option": {
+    "us": "ˈɑpʃən",
+    "uk": "ˈɒpʃən"
+  },
+  "maintenance": {
+    "us": "ˈmeɪntənəns",
+    "uk": "ˈmeɪntənəns"
+  },
+  "insufficient": {
+    "us": "ˌɪnsəˈfɪʃənt",
+    "uk": "ɪnsəˈfɪʃənt"
+  },
+  "explore": {
+    "us": "ɪksˈplɔr",
+    "uk": "ɛksˈplɔː"
+  },
+  "whether": {
+    "us": "ˈwɛðɚ",
+    "uk": "ˈwɛðə"
+  },
+  "import": {
+    "us": "ˈɪmpɔrt",
+    "uk": "ˈɪmpɔːt"
+  },
+  "severe": {
+    "us": "səˈvɪr",
+    "uk": "sɪˈviə"
+  },
+  "moreover": {
+    "us": "mɔˈroʊvɚ",
+    "uk": "mɔːˈrəʊvə"
+  },
+  "humble": {
+    "us": "ˈhʌmbəl",
+    "uk": "ˈhʌmbəl"
+  },
+  "saving": {
+    "us": "ˈseɪvɪŋ",
+    "uk": "ˈseɪvɪŋ"
+  },
+  "affordable": {
+    "us": "əˈfɔrdəbəl",
+    "uk": "əˈfɔːdəbəl"
+  },
+  "relieved": {
+    "us": "rɪˈliːvd",
+    "uk": "rɪˈliːvd"
+  },
+  "distribute": {
+    "us": "dɪˈstrɪbjuːt",
+    "uk": "ˈdɪstrɪbjuːt"
+  },
+  "reinforce": {
+    "us": "ˌriːɪnˈfɔrs",
+    "uk": "ˌriːɪnˈfɔːs"
+  },
+  "aim": {
+    "us": "eɪm",
+    "uk": "eɪm"
+  },
+  "urgent": {
+    "us": "ˈɝdʒənt",
+    "uk": "ˈɜːdʒənt"
+  },
+  "deal with": {
+    "us": "diːl wɪð",
+    "uk": "diːl wɪð"
+  },
+  "climate": {
+    "us": "ˈklaɪmɪt",
+    "uk": "ˈklaɪmət"
+  },
+  "cooperation": {
+    "us": "koʊˌɑpəˈreɪʃən",
+    "uk": "kəʊˌɒpəˈreɪʃən"
+  },
+  "problem": {
+    "us": "ˈprɑbləm",
+    "uk": "ˈprɒbləm"
+  },
+  "lose": {
+    "us": "luːz",
+    "uk": "luːz"
+  },
+  "consent": {
+    "us": "kənˈsɛnt",
+    "uk": "kənˈsɛnt"
+  },
+  "beneficial": {
+    "us": "ˌbɛnəˈfɪʃəl",
+    "uk": "ˌbɛnɪˈfɪʃəl"
+  },
+  "advise": {
+    "us": "ədˈvaɪz",
+    "uk": "ədˈvaɪz"
+  },
+  "impose": {
+    "us": "ˌɪmˈpoʊz",
+    "uk": "ɪmˈpəʊz"
+  },
+  "remember": {
+    "us": "rɪˈmɛmbɚ",
+    "uk": "rɪˈmɛmbə"
+  },
+  "favorable": {
+    "us": "ˈfeɪvɚəbəl",
+    "uk": "ˈfeɪvərəbəl"
+  },
+  "collaboration": {
+    "us": "kəˌlæbɚˈeɪʃən",
+    "uk": "kəˌlæbəˈreɪʃən"
+  },
+  "surprised": {
+    "us": "sɚˈpraɪzd",
+    "uk": "səˈpraɪzd"
+  },
+  "cover": {
+    "us": "ˈkʌvɚ",
+    "uk": "ˈkʌvə"
+  },
+  "worried": {
+    "us": "ˈwɝiːd",
+    "uk": "ˈwʌrɪd"
+  },
+  "intervention": {
+    "us": "ˌɪntɚˈvɛnʃən",
+    "uk": "ˌɪntəˈvɛnʃən"
+  },
+  "decade": {
+    "us": "dɛˈkeɪd",
+    "uk": "ˈdɛkeɪd"
+  },
+  "decrease": {
+    "us": "dɪˈkriːs",
+    "uk": "dɪˈkriːs"
+  },
+  "ruling": {
+    "us": "ˈruːlɪŋ",
+    "uk": "ˈruːlɪŋ"
+  },
+  "employee": {
+    "us": "ɪmˈplɔɪi",
+    "uk": "ɛmˈplɔɪiː"
+  },
+  "staff": {
+    "us": "stæf",
+    "uk": "stɑːf"
+  },
+  "enable": {
+    "us": "ɪˈneɪbəl",
+    "uk": "ɛˈneɪbəl"
+  },
+  "struggle": {
+    "us": "ˈstrʌɡəl",
+    "uk": "ˈstrʌɡəl"
+  },
+  "attempt": {
+    "us": "əˈtɛmpt",
+    "uk": "əˈtɛmpt"
+  },
+  "fund": {
+    "us": "fʌnd",
+    "uk": "fʌnd"
+  },
+  "recommend": {
+    "us": "ˌrɛkəˈmɛnd",
+    "uk": "ˌrɛkəˈmɛnd"
+  },
+  "unwillingness": {
+    "us": "ʌnˈwɪlɪŋnɪs",
+    "uk": "ʌnˈwɪlɪŋnəs"
+  },
+  "species": {
+    "us": "ˈspiːʃiːz",
+    "uk": "ˈspiːsiːz"
+  },
+  "complex": {
+    "us": "ˈkɑmplɛks",
+    "uk": "ˈkɒmplɛks"
+  },
+  "regularly": {
+    "us": "ˈrɛɡjəlɚli",
+    "uk": "ˈrɛɡjuːləli"
+  },
+  "seek": {
+    "us": "siːk",
+    "uk": "siːk"
+  },
+  "undermine": {
+    "us": "ˌʌndɚˈmaɪn",
+    "uk": "ˌʌndəˈmaɪn"
+  },
+  "cultural": {
+    "us": "ˈkʌltʃɚəl",
+    "uk": "ˈkʌltʃərəl"
+  },
+  "save": {
+    "us": "seɪv",
+    "uk": "seɪv"
+  },
+  "engagement": {
+    "us": "ɛnˈɡeɪdʒmənt",
+    "uk": "ɛnˈɡeɪdʒmənt"
+  },
+  "fresh": {
+    "us": "frɛʃ",
+    "uk": "frɛʃ"
+  },
+  "harmful": {
+    "us": "ˈhɑrmfəl",
+    "uk": "ˈhɑːmfəl"
+  },
+  "even if": {
+    "us": "ˈiːvən ɪf",
+    "uk": "ˈiːvən ɪf"
+  },
+  "acquisition": {
+    "us": "ˌækwəˈzɪʃən",
+    "uk": "əkwɪˈsɪʃən"
+  },
+  "degree": {
+    "us": "dɪˈɡriː",
+    "uk": "dɪˈɡriː"
+  },
+  "opposite": {
+    "us": "ˈɑpəzət",
+    "uk": "ˈɒpəsɪt"
+  },
+  "past": {
+    "us": "pæst",
+    "uk": "pɑːst"
+  },
+  "retain": {
+    "us": "rɪˈteɪn",
+    "uk": "rɪˈteɪn"
+  },
+  "basis": {
+    "us": "ˈbeɪsɪs",
+    "uk": "ˈbeɪsɪs"
+  },
+  "peak": {
+    "us": "piːk",
+    "uk": "piːk"
+  },
+  "method": {
+    "us": "ˈmɛθəd",
+    "uk": "ˈmɛθəd"
+  },
+  "debate": {
+    "us": "dəˈbeɪt",
+    "uk": "dɪˈbeɪt"
+  },
+  "confront": {
+    "us": "kənˈfrʌnt",
+    "uk": "kənˈfrʌnt"
+  },
+  "step": {
+    "us": "stɛp",
+    "uk": "stɛp"
+  },
+  "loyal": {
+    "us": "ˈlɔɪəl",
+    "uk": "ˈlɔɪəl"
+  },
+  "worrying": {
+    "us": "ˈwɝiːɪŋ",
+    "uk": "ˈwʌrɪɪŋ"
+  },
+  "alert": {
+    "us": "əˈlɝt",
+    "uk": "əˈlɜːt"
+  },
+  "impression": {
+    "us": "ˌɪmˈprɛʃən",
+    "uk": "ɪmˈprɛʃən"
+  },
+  "key": {
+    "us": "kiː",
+    "uk": "kiː"
+  },
+  "knowledge": {
+    "us": "ˈnɑlɪdʒ",
+    "uk": "ˈnɒlɪdʒ"
+  },
+  "admit": {
+    "us": "ədˈmɪt",
+    "uk": "ədˈmɪt"
+  },
+  "weakness": {
+    "us": "ˈwiːknəs",
+    "uk": "ˈwiːknəs"
+  },
+  "alone": {
+    "us": "əˈloʊn",
+    "uk": "əˈləʊn"
+  },
+  "meanwhile": {
+    "us": "ˈmiːnˌwaɪl",
+    "uk": "ˈmiːnwaɪl"
+  },
+  "team": {
+    "us": "tiːm",
+    "uk": "tiːm"
+  },
+  "difficulty": {
+    "us": "ˈdɪfɪˌkʌlti",
+    "uk": "ˈdɪfɪkʌlti"
+  },
+  "graduate": {
+    "us": "ˈɡrædʒueɪt",
+    "uk": "ˈɡrædʒueɪt"
+  },
+  "deficiency": {
+    "us": "dɪˈfɪʃənsi",
+    "uk": "dɪˈfɪʃənsi"
+  },
+  "shift": {
+    "us": "ʃɪft",
+    "uk": "ʃɪft"
+  },
+  "fear": {
+    "us": "fɪr",
+    "uk": "ˈfiə"
+  },
+  "suitable": {
+    "us": "ˈsuːtəbəl",
+    "uk": "ˈsuːtəbəl"
+  },
+  "create": {
+    "us": "kriːˈeɪt",
+    "uk": "kriˈːeɪt"
+  },
+  "but": {
+    "us": "bʌt",
+    "uk": "bʌt"
+  },
+  "data": {
+    "us": "ˈdeɪtə",
+    "uk": "ˈdeɪtə"
+  },
+  "rapid": {
+    "us": "ˈræpɪd",
+    "uk": "ˈræpɪd"
+  },
+  "frequent": {
+    "us": "ˈfriːkwənt",
+    "uk": "ˈfriːkwənt"
+  },
+  "consensus": {
+    "us": "kənˈsɛnsəs",
+    "uk": "kənˈsɛnsəs"
+  },
+  "form": {
+    "us": "fɔrm",
+    "uk": "fɔːm"
+  },
+  "distinguish": {
+    "us": "dɪˈstɪŋɡwɪʃ",
+    "uk": "dɪsˈtɪŋɡwɪʃ"
+  },
+  "guarantee": {
+    "us": "ˌɡɛrənˈtiː",
+    "uk": "ˌɡærɑːnˈtiː"
+  },
+  "similarly": {
+    "us": "ˈsɪməlɚli",
+    "uk": "ˈsɪmɪləli"
+  },
+  "physical": {
+    "us": "ˈfɪzɪkəl",
+    "uk": "ˈfɪzɪkəl"
+  },
+  "cautious": {
+    "us": "ˈkɔʃəs",
+    "uk": "ˈkɔːʃəs"
+  },
+  "health": {
+    "us": "hɛlθ",
+    "uk": "hɛlθ"
+  },
+  "instant": {
+    "us": "ˈɪnstənt",
+    "uk": "ˈɪnstənt"
+  },
+  "flawed": {
+    "us": "flɔd",
+    "uk": "flɔːd"
+  },
+  "erode": {
+    "us": "ɪˈroʊd",
+    "uk": "ɪˈrəʊd"
+  },
+  "broad": {
+    "us": "brɔd",
+    "uk": "brɔːd"
+  },
+  "conservation": {
+    "us": "ˌkɑnsɚˈveɪʃən",
+    "uk": "ˌkɒnsəˈveɪʃən"
+  },
+  "examine": {
+    "us": "ɪɡˈzæmɪn",
+    "uk": "ɛɡˈzæmɪn"
+  },
+  "unexpected": {
+    "us": "ˌʌnɪkˈspɛktɪd",
+    "uk": "ˌʌnɛksˈpɛktɪd"
+  },
+  "worry": {
+    "us": "ˈwɝi",
+    "uk": "ˈwʌri"
+  },
+  "individual": {
+    "us": "ˌɪndəˈvɪdʒəwəl",
+    "uk": "ˌɪndɪˈvɪdʒuːəl"
+  },
+  "resistance": {
+    "us": "rɪˈzɪstəns",
+    "uk": "rɪˈsɪstəns"
+  },
+  "feedback": {
+    "us": "ˈfiːdˌbæk",
+    "uk": "ˈfiːdbæk"
+  },
+  "remind": {
+    "us": "riːˈmaɪnd",
+    "uk": "rɪˈmaɪnd"
+  },
+  "merely": {
+    "us": "ˈmɪrli",
+    "uk": "ˈmiəli"
+  },
+  "recover": {
+    "us": "rɪˈkʌvɚ",
+    "uk": "rɪˈkʌvə"
+  },
+  "recall": {
+    "us": "rɪˈkɔl",
+    "uk": "rɪˈkɔːl"
+  },
+  "perception": {
+    "us": "pɚˈsɛpʃən",
+    "uk": "pəˈsɛpʃən"
+  },
+  "space": {
+    "us": "speɪs",
+    "uk": "speɪs"
+  },
+  "candidate": {
+    "us": "ˈkændədeɪt",
+    "uk": "ˈkændɪdeɪt"
+  },
+  "age": {
+    "us": "eɪdʒ",
+    "uk": "eɪdʒ"
+  },
+  "constantly": {
+    "us": "ˈkɑnstəntli",
+    "uk": "ˈkɒnstəntli"
+  },
+  "underestimate": {
+    "us": "ˌʌndɚˈɛstɪmeɪt",
+    "uk": "ˌʌndərˈɛstɪmeɪt"
+  },
+  "movement": {
+    "us": "ˈmuːvmənt",
+    "uk": "ˈmuːvmənt"
+  },
+  "resolve": {
+    "us": "rɪˈzɑlv",
+    "uk": "rɪˈzɒlv"
+  },
+  "extreme": {
+    "us": "ɛkˈstriːm",
+    "uk": "ɛksˈtriːm"
+  },
+  "attach": {
+    "us": "əˈtætʃ",
+    "uk": "əˈtætʃ"
+  },
+  "check": {
+    "us": "tʃɛk",
+    "uk": "tʃɛk"
+  },
+  "accessible": {
+    "us": "ækˈsɛsəbəl",
+    "uk": "əkˈsɛsəbəl"
+  },
+  "overcome": {
+    "us": "ˈoʊvɚˌkʌm",
+    "uk": "ˌəʊvəˈkʌm"
+  },
+  "consume": {
+    "us": "kənˈsuːm",
+    "uk": "kənˈsuːm"
+  },
+  "satisfy": {
+    "us": "ˈsætɪsˌfaɪ",
+    "uk": "ˈsætɪsfaɪ"
+  },
+  "few": {
+    "us": "fjuː",
+    "uk": "fjuː"
+  },
+  "reassess": {
+    "us": "riːəˈsɛs",
+    "uk": "ˌriːəˈsɛs"
+  },
+  "hide": {
+    "us": "haɪd",
+    "uk": "haɪd"
+  },
+  "ruin": {
+    "us": "ˈruːɪn",
+    "uk": "ˈruːɪn"
+  },
+  "pain": {
+    "us": "peɪn",
+    "uk": "peɪn"
+  },
+  "pass": {
+    "us": "pæs",
+    "uk": "pɑːs"
+  },
+  "fair": {
+    "us": "fɛr",
+    "uk": "ˈfeə"
+  },
+  "enough": {
+    "us": "ɪˈnʌf",
+    "uk": "ɪˈnʌf"
+  },
+  "particularly": {
+    "us": "pɚˈtɪkjəlɚli",
+    "uk": "pəˈtɪkjələli"
+  },
+  "emergency": {
+    "us": "ɪˈmɝdʒənsi",
+    "uk": "ɪˈmɜːdʒənsi"
+  },
+  "fake": {
+    "us": "feɪk",
+    "uk": "feɪk"
+  },
+  "ban": {
+    "us": "bæn",
+    "uk": "bæn"
+  },
+  "claim": {
+    "us": "kleɪm",
+    "uk": "kleɪm"
+  },
+  "besides": {
+    "us": "bɪˈsaɪdz",
+    "uk": "bɪˈsaɪdz"
+  },
+  "result in": {
+    "us": "rɪˈzʌlt ɪn",
+    "uk": "rɪˈzʌlt ɪn"
+  },
+  "boundary": {
+    "us": "ˈbaʊndɚi",
+    "uk": "ˈbaʊndəri"
+  },
+  "transform": {
+    "us": "trænsˈfɔrm",
+    "uk": "trænsˈfɔːm"
+  },
+  "intense": {
+    "us": "ˌɪnˈtɛns",
+    "uk": "ɪnˈtɛns"
+  },
+  "achieve": {
+    "us": "əˈtʃiːv",
+    "uk": "əˈtʃiːv"
+  },
+  "choose": {
+    "us": "tʃuːz",
+    "uk": "tʃuːz"
+  },
+  "connection": {
+    "us": "kəˈnɛkʃən",
+    "uk": "kəˈnɛkʃən"
+  },
+  "resume": {
+    "us": "ˈrɛzəmeɪ",
+    "uk": "ˈrɛzjumeɪ"
+  },
+  "select": {
+    "us": "səˈlɛkt",
+    "uk": "sɪˈlɛkt"
+  },
+  "assist": {
+    "us": "əˈsɪst",
+    "uk": "əˈsɪst"
+  },
+  "for example": {
+    "us": "fər ɪɡˈzæmpəl",
+    "uk": "fər ɪɡˈzɑːmpəl"
+  },
+  "effectively": {
+    "us": "ɪˈfɛktɪvli",
+    "uk": "ɪˈfɛktɪvli"
+  },
+  "spark": {
+    "us": "spɑrk",
+    "uk": "spɑːk"
+  },
+  "various": {
+    "us": "ˈvɛriːəs",
+    "uk": "ˈveərɪəs"
+  },
+  "suppress": {
+    "us": "səˈprɛs",
+    "uk": "səˈprɛs"
+  },
+  "habit": {
+    "us": "ˈhæbət",
+    "uk": "ˈhæbɪt"
+  },
+  "plan": {
+    "us": "plæn",
+    "uk": "plæn"
+  },
+  "means": {
+    "us": "miːnz",
+    "uk": "miːnz"
+  },
+  "aspect": {
+    "us": "ˈæsˌpɛkt",
+    "uk": "ˈæspɛkt"
+  },
+  "criterion": {
+    "us": "kraɪˈtɪriːən",
+    "uk": "kraɪˈtiərɪən"
+  },
+  "belief": {
+    "us": "bɪˈliːf",
+    "uk": "bɪˈliːf"
+  },
+  "command": {
+    "us": "kəˈmænd",
+    "uk": "kəˈmɑːnd"
+  },
+  "understanding": {
+    "us": "ˌʌndɚˈstændɪŋ",
+    "uk": "ˌʌndəˈstændɪŋ"
+  },
+  "explain": {
+    "us": "ɪksˈpleɪn",
+    "uk": "ɛksˈpleɪn"
+  },
+  "chance": {
+    "us": "tʃæns",
+    "uk": "tʃɑːns"
+  },
+  "obey": {
+    "us": "oʊˈbeɪ",
+    "uk": "əʊˈbeɪ"
+  },
+  "principle": {
+    "us": "ˈprɪnsəpəl",
+    "uk": "ˈprɪnsɪpəl"
+  },
+  "main": {
+    "us": "meɪn",
+    "uk": "meɪn"
+  },
+  "generate": {
+    "us": "ˈdʒɛnɚˌeɪt",
+    "uk": "ˈdʒɛnəreɪt"
+  },
+  "power": {
+    "us": "ˈpaʊɚ",
+    "uk": "ˈpaʊə"
+  },
+  "debt": {
+    "us": "dɛt",
+    "uk": "dɛt"
+  },
+  "relate": {
+    "us": "rɪˈleɪt",
+    "uk": "rɪˈleɪt"
+  },
+  "deteriorate": {
+    "us": "dɪˈtɪriːɚˌeɪt",
+    "uk": "dɪˈtiəriəˌreɪt"
+  },
+  "fatigue": {
+    "us": "fəˈtiːɡ",
+    "uk": "fəˈtiːɡ"
+  },
+  "accuracy": {
+    "us": "ˈækjɚəsi",
+    "uk": "ˈækjʊrəsi"
+  },
+  "focus on": {
+    "us": "ˈfoʊkəs ɑn",
+    "uk": "ˈfəʊkəs ɒn"
+  },
+  "prove": {
+    "us": "pruːv",
+    "uk": "pruːv"
+  },
+  "vulnerable": {
+    "us": "ˈvʌlnɚəbəl",
+    "uk": "ˈvʌlnərəbəl"
+  },
+  "suspicious": {
+    "us": "səˈspɪʃəs",
+    "uk": "səsˈpɪʃəs"
+  },
+  "integrate": {
+    "us": "ˈɪntəˌɡreɪt",
+    "uk": "ˈɪntɪɡreɪt"
+  },
+  "innovative": {
+    "us": "ˈɪnəˌveɪtɪv",
+    "uk": "ˈɪnəveɪtɪv"
+  },
+  "assumption": {
+    "us": "əˈsʌmpʃən",
+    "uk": "əˈsʌmpʃən"
+  },
+  "early": {
+    "us": "ˈɝli",
+    "uk": "ˈɜːli"
+  },
+  "requirement": {
+    "us": "rɪˈkwaɪrmənt",
+    "uk": "rɪkˈwaɪəmənt"
+  },
+  "indispensable": {
+    "us": "ˌɪndɪˈspɛnsəbəl",
+    "uk": "ˌɪndɪsˈpɛnsəbəl"
+  },
+  "in spite of": {
+    "us": "ɪn spaɪt əv",
+    "uk": "ɪn spaɪt əv"
+  },
+  "quote": {
+    "us": "kwoʊt",
+    "uk": "kwəʊt"
+  },
+  "distracting": {
+    "us": "dɪˈstræktɪŋ",
+    "uk": "dɪsˈtræktɪŋ"
+  },
+  "expose": {
+    "us": "ɪkˈspoʊz",
+    "uk": "ɪkˈspəʊz"
+  },
+  "following": {
+    "us": "ˈfɑloʊɪŋ",
+    "uk": "ˈfɒləʊɪŋ"
+  },
+  "obstacle": {
+    "us": "ˈɑbstəkəl",
+    "uk": "ˈɒbstəkəl"
+  },
+  "discover": {
+    "us": "dɪˈskʌvɚ",
+    "uk": "dɪsˈkʌvə"
+  },
+  "train": {
+    "us": "treɪn",
+    "uk": "treɪn"
+  },
+  "express": {
+    "us": "ɪksˈprɛs",
+    "uk": "ɛksˈprɛs"
+  },
+  "crumble": {
+    "us": "ˈkrʌmbəl",
+    "uk": "ˈkrʌmbəl"
+  },
+  "pose": {
+    "us": "poʊz",
+    "uk": "pəʊz"
+  },
+  "especially": {
+    "us": "əˈspɛʃəli",
+    "uk": "ɪsˈpɛʃəˌli"
+  },
+  "total": {
+    "us": "ˈtoʊtəl",
+    "uk": "ˈtəʊtəl"
+  },
+  "decide": {
+    "us": "ˌdɪˈsaɪd",
+    "uk": "dɪˈsaɪd"
+  },
+  "building": {
+    "us": "ˈbɪldɪŋ",
+    "uk": "ˈbɪldɪŋ"
+  },
+  "accurate": {
+    "us": "ˈækjɚət",
+    "uk": "ˈækjʊrət"
+  },
+  "calm": {
+    "us": "kɑm",
+    "uk": "kɑːm"
+  },
+  "trade": {
+    "us": "treɪd",
+    "uk": "treɪd"
+  },
+  "frustrated": {
+    "us": "ˈfrʌsˌtreɪtəd",
+    "uk": "frʌsˈtreɪtɪd"
+  },
+  "distort": {
+    "us": "dɪˈstɔrt",
+    "uk": "dɪsˈtɔːt"
+  },
+  "sacrifice": {
+    "us": "ˈsækrəˌfaɪs",
+    "uk": "ˈsækrɪfaɪs"
+  },
+  "tend": {
+    "us": "tɛnd",
+    "uk": "tɛnd"
+  },
+  "uncomfortable": {
+    "us": "ʌnˈkʌmfɚtəbəl",
+    "uk": "ʌnˈkʌmftəbəl"
+  },
+  "structure": {
+    "us": "ˈstrʌktʃɚ",
+    "uk": "ˈstrʌktʃə"
+  },
+  "product": {
+    "us": "ˈprɑdəkt",
+    "uk": "ˈprɒdʌkt"
+  },
+  "attribute": {
+    "us": "əˈtrɪbjuːt",
+    "uk": "əˈtrɪbjuːt"
+  },
+  "market": {
+    "us": "ˈmɑrkɪt",
+    "uk": "ˈmɑːkɪt"
+  },
+  "combination": {
+    "us": "ˌkɑmbəˈneɪʃən",
+    "uk": "ˌkɒmbɪˈneɪʃən"
+  },
+  "context": {
+    "us": "ˈkɑntɛkst",
+    "uk": "ˈkɒntɛkst"
+  },
+  "below": {
+    "us": "bɪˈloʊ",
+    "uk": "bɪˈləʊ"
+  },
+  "mistake": {
+    "us": "mɪˈsteɪk",
+    "uk": "mɪsˈteɪk"
+  },
+  "model": {
+    "us": "ˈmɑdəl",
+    "uk": "ˈmɒdəl"
+  },
+  "associate": {
+    "us": "əˈsoʊsieɪt",
+    "uk": "əˈsəʊsieɪt"
+  },
+  "collaborate": {
+    "us": "kəˈlæbɚˌeɪt",
+    "uk": "kəˈlæbəˌreɪt"
+  },
+  "communication": {
+    "us": "kəmˌjuːnəˈkeɪʃən",
+    "uk": "kəmˌjuːnɪˈkeɪʃən"
+  },
+  "suggestion": {
+    "us": "səˈdʒɛstʃən",
+    "uk": "səˈdʒɛstʃən"
+  },
+  "production": {
+    "us": "prəˈdʌkʃən",
+    "uk": "prəˈdʌkʃən"
+  },
+  "rate": {
+    "us": "reɪt",
+    "uk": "reɪt"
+  },
+  "certain": {
+    "us": "ˈsɝtən",
+    "uk": "ˈsɜːtən"
+  },
+  "mean": {
+    "us": "miːn",
+    "uk": "miːn"
+  },
+  "account": {
+    "us": "əˈkaʊnt",
+    "uk": "əˈkaʊnt"
+  },
+  "commission": {
+    "us": "kəˈmɪʃən",
+    "uk": "kəˈmɪʃən"
+  },
+  "light": {
+    "us": "laɪt",
+    "uk": "laɪt"
+  },
+  "effective": {
+    "us": "ɪˈfɛktɪv",
+    "uk": "ɪˈfɛktɪv"
+  },
+  "encourage": {
+    "us": "ɛnˈkɝɪdʒ",
+    "uk": "ɛnˈkʌrɪdʒ"
+  },
+  "skill": {
+    "us": "skɪl",
+    "uk": "skɪl"
+  },
+  "privacy": {
+    "us": "ˈpraɪvəsi",
+    "uk": "ˈprɪvəsi"
+  },
+  "constant": {
+    "us": "ˈkɑnstənt",
+    "uk": "ˈkɒnstənt"
+  },
+  "lead": {
+    "us": "liːd",
+    "uk": "liːd"
+  },
+  "handle": {
+    "us": "ˈhændəl",
+    "uk": "ˈhændəl"
+  },
+  "in addition": {
+    "us": "ɪn əˈdɪʃən",
+    "uk": "ɪn əˈdɪʃən"
+  },
+  "primary": {
+    "us": "ˈpraɪˌmɛri",
+    "uk": "ˈpraɪməri"
+  },
+  "position": {
+    "us": "pəˈzɪʃən",
+    "uk": "pəˈzɪʃən"
+  },
+  "for instance": {
+    "us": "fər ˈɪnstəns",
+    "uk": "fər ˈɪnstəns"
+  },
+  "list": {
+    "us": "lɪst",
+    "uk": "lɪst"
+  },
+  "right": {
+    "us": "raɪt",
+    "uk": "raɪt"
+  },
+  "sense": {
+    "us": "sɛns",
+    "uk": "sɛns"
+  },
+  "history": {
+    "us": "ˈhɪstɚi",
+    "uk": "ˈhɪstəri"
+  },
+  "investigate": {
+    "us": "ˌɪnˈvɛstəˌɡeɪt",
+    "uk": "ɪnˈvɛstɪˌɡeɪt"
+  },
+  "alter": {
+    "us": "ˈɔltɚ",
+    "uk": "ˈɒltə"
+  },
+  "land": {
+    "us": "lænd",
+    "uk": "lænd"
+  },
+  "location": {
+    "us": "loʊˈkeɪʃən",
+    "uk": "ləʊˈkeɪʃən"
+  },
+  "variety": {
+    "us": "vɚˈaɪəti",
+    "uk": "vəˈraɪəti"
+  },
+  "interact": {
+    "us": "ˌɪntɚˈækt",
+    "uk": "ˌɪntəˈrækt"
+  },
+  "perceive": {
+    "us": "pɚˈsiːv",
+    "uk": "pəˈsiːv"
+  },
+  "federal": {
+    "us": "ˈfɛdɚəl",
+    "uk": "ˈfɛdərəl"
+  },
+  "clear": {
+    "us": "klɪr",
+    "uk": "klɪə"
+  },
+  "remove": {
+    "us": "riːˈmuːv",
+    "uk": "rɪˈmuːv"
+  },
+  "isolated": {
+    "us": "ˈaɪsəˌleɪtɪd",
+    "uk": "ˈaɪsəleɪtɪd"
+  },
+  "outdated": {
+    "us": "ˈaʊtˌdeɪtɪd",
+    "uk": "aʊtˈdeɪtɪd"
+  },
+  "social": {
+    "us": "ˈsoʊʃəl",
+    "uk": "ˈsəʊʃəl"
+  },
+  "frequently": {
+    "us": "ˈfriːkwəntli",
+    "uk": "ˈfriːkwəntli"
+  },
+  "progress": {
+    "us": "ˈprɑɡrɛs",
+    "uk": "ˈprəʊɡrɛs"
+  },
+  "impossible": {
+    "us": "ˌɪmˈpɑsəbəl",
+    "uk": "ɪmˈpɒsəbəl"
+  },
+  "lower": {
+    "us": "ˈloʊɚ",
+    "uk": "ˈləʊə"
+  },
+  "in particular": {
+    "us": "ɪn pɚˈtɪkjəlɚ",
+    "uk": "ɪn pəˈtɪkjələ"
+  },
+  "fight": {
+    "us": "faɪt",
+    "uk": "faɪt"
+  },
+  "medical": {
+    "us": "ˈmɛdɪkəl",
+    "uk": "ˈmɛdɪkəl"
+  },
+  "break": {
+    "us": "breɪk",
+    "uk": "breɪk"
+  },
+  "costly": {
+    "us": "ˈkɔstli",
+    "uk": "ˈkɒstli"
+  },
+  "scientific": {
+    "us": "ˌsaɪənˈtɪfɪk",
+    "uk": "saɪənˈtɪfɪk"
+  },
+  "historical": {
+    "us": "hɪˈstɔrɪkəl",
+    "uk": "hɪsˈtɒrɪkəl"
+  },
+  "particular": {
+    "us": "pɚˈtɪkjəlɚ",
+    "uk": "pəˈtɪkjələ"
+  },
+  "weather": {
+    "us": "ˈwɛðɚ",
+    "uk": "ˈwɛðə"
+  },
+  "emerge": {
+    "us": "ɪˈmɝdʒ",
+    "uk": "ɪˈmɜːdʒ"
+  },
+  "partly": {
+    "us": "ˈpɑrtli",
+    "uk": "ˈpɑːtli"
+  },
+  "talent": {
+    "us": "ˈtælənt",
+    "uk": "ˈtælənt"
+  },
+  "range": {
+    "us": "reɪndʒ",
+    "uk": "reɪndʒ"
+  },
+  "care": {
+    "us": "kɛr",
+    "uk": "ˈkeə"
+  },
+  "operation": {
+    "us": "ˌɑpɚˈeɪʃən",
+    "uk": "ˌɒpəˈreɪʃən"
+  },
+  "board": {
+    "us": "bɔrd",
+    "uk": "bɔːd"
+  },
+  "switch": {
+    "us": "swɪtʃ",
+    "uk": "swɪtʃ"
+  },
+  "practical": {
+    "us": "ˈpræktɪkəl",
+    "uk": "ˈpræktɪkəl"
+  },
+  "legal": {
+    "us": "ˈliːɡəl",
+    "uk": "ˈliːɡəl"
+  },
+  "in addition to": {
+    "us": "ɪn əˈdɪʃən tuː",
+    "uk": "ɪn əˈdɪʃən tuː"
+  },
+  "reject": {
+    "us": "rɪˈdʒɛkt",
+    "uk": "rɪˈdʒɛkt"
+  },
+  "largely": {
+    "us": "ˈlɑrdʒli",
+    "uk": "ˈlɑːdʒli"
+  },
+  "responsibility": {
+    "us": "riːˌspɑnsəˈbɪləti",
+    "uk": "rɪsˌpɒnsəˈbɪlɪti"
+  },
+  "exposure": {
+    "us": "ɪkˈspoʊʒɚ",
+    "uk": "ɛksˈpəʊʒə"
+  },
+  "finance": {
+    "us": "ˈfaɪˌnæns",
+    "uk": "ˈfaɪnæns"
+  },
+  "complete": {
+    "us": "kəmˈpliːt",
+    "uk": "kəmˈpliːt"
+  },
+  "barely": {
+    "us": "ˈbɛrli",
+    "uk": "ˈbeəli"
+  },
+  "rule": {
+    "us": "ruːl",
+    "uk": "ruːl"
+  },
+  "casual": {
+    "us": "ˈkæʒwəl",
+    "uk": "ˈkæʒuːəl"
+  },
+  "result from": {
+    "us": "rɪˈzʌlt frʌm",
+    "uk": "rɪˈzʌlt frɒm"
+  },
+  "desire": {
+    "us": "dɪˈzaɪɚ",
+    "uk": "dɪˈzaɪə"
+  },
+  "as well as": {
+    "us": "əz wɛl æz",
+    "uk": "əz wɛl æz"
+  },
+  "dull": {
+    "us": "dʌl",
+    "uk": "dʌl"
+  },
+  "membership": {
+    "us": "ˈmɛmbɚˌʃɪp",
+    "uk": "ˈmɛmbəʃɪp"
+  },
+  "disruption": {
+    "us": "dɪsˈrʌpʃən",
+    "uk": "dɪsˈrʌpʃən"
+  },
+  "expansion": {
+    "us": "ɪkˈspænʃən",
+    "uk": "ɛksˈpænʃən"
+  },
+  "reduction": {
+    "us": "rɪˈdʌkʃən",
+    "uk": "rɪˈdʌkʃən"
+  },
+  "device": {
+    "us": "dɪˈvaɪs",
+    "uk": "dɪˈvaɪs"
+  },
+  "explanation": {
+    "us": "ˌɛkspləˈneɪʃən",
+    "uk": "ɛkspləˈneɪʃən"
+  },
+  "original": {
+    "us": "ɚˈɪdʒənəl",
+    "uk": "əˈrɪdʒɪnəl"
+  },
+  "supporter": {
+    "us": "səˈpɔrtɚ",
+    "uk": "səˈpɔːtə"
+  },
+  "program": {
+    "us": "ˈproʊˌɡræm",
+    "uk": "ˈprəʊɡræm"
+  },
+  "center": {
+    "us": "ˈsɛntɚ",
+    "uk": "ˈsɛntə"
+  },
+  "conventional": {
+    "us": "kənˈvɛnʃənəl",
+    "uk": "kənˈvɛnʃənəl"
+  },
+  "vital": {
+    "us": "ˈvaɪtəl",
+    "uk": "ˈvaɪtəl"
+  },
+  "surprise": {
+    "us": "sɚˈpraɪz",
+    "uk": "səˈpraɪz"
+  },
+  "towards": {
+    "us": "təˈwɔrdz",
+    "uk": "tʊˈwɔːdz"
+  },
+  "presence": {
+    "us": "ˈprɛzəns",
+    "uk": "ˈprɛzəns"
+  },
+  "considerably": {
+    "us": "kənˈsɪdɚəbli",
+    "uk": "kənˈsɪdərəbli"
+  },
+  "in turn": {
+    "us": "ɪn tɝn",
+    "uk": "ɪn tɜːn"
+  },
+  "balance": {
+    "us": "ˈbæləns",
+    "uk": "ˈbæləns"
+  },
+  "sport": {
+    "us": "spɔrt",
+    "uk": "spɔːt"
+  },
+  "gathering": {
+    "us": "ˈɡæðɚɪŋ",
+    "uk": "ˈɡæðərɪŋ"
+  },
+  "previous": {
+    "us": "ˈpriːviːəs",
+    "uk": "ˈpriːvɪəs"
+  },
+  "plant": {
+    "us": "plænt",
+    "uk": "plænt"
+  },
+  "order": {
+    "us": "ˈɔrdɚ",
+    "uk": "ˈɔːdə"
+  },
+  "lonely": {
+    "us": "ˈloʊnli",
+    "uk": "ˈləʊnli"
+  },
+  "setting": {
+    "us": "ˈsɛtɪŋ",
+    "uk": "ˈsɛtɪŋ"
+  },
+  "equally": {
+    "us": "ˈiːkwəli",
+    "uk": "ˈiːkwəli"
+  },
+  "coordination": {
+    "us": "koʊˌɔrdəˈneɪʃən",
+    "uk": "kəʊˌɔːdɪˈneɪʃən"
+  },
+  "labor": {
+    "us": "ˈleɪbɚ",
+    "uk": "ˈleɪbə"
+  },
+  "mind": {
+    "us": "maɪnd",
+    "uk": "maɪnd"
+  },
+  "heritage": {
+    "us": "ˈhɛrɪtɪdʒ",
+    "uk": "ˈhɛrɪtɪdʒ"
+  },
+  "case": {
+    "us": "keɪs",
+    "uk": "keɪs"
+  },
+  "frequency": {
+    "us": "ˈfriːkwənsi",
+    "uk": "ˈfriːkwənsi"
+  },
+  "official": {
+    "us": "əˈfɪʃəl",
+    "uk": "əˈfɪʃəl"
+  },
+  "trying": {
+    "us": "ˈtraɪɪŋ",
+    "uk": "ˈtraɪɪŋ"
+  },
+  "relation": {
+    "us": "riːˈleɪʃən",
+    "uk": "rɪˈleɪʃən"
+  },
+  "member": {
+    "us": "ˈmɛmbɚ",
+    "uk": "ˈmɛmbə"
+  },
+  "single": {
+    "us": "ˈsɪŋɡəl",
+    "uk": "ˈsɪŋɡəl"
+  },
+  "display": {
+    "us": "dɪsˈpleɪ",
+    "uk": "dɪsˈpleɪ"
+  },
+  "idea": {
+    "us": "aɪˈdiːə",
+    "uk": "aɪˈdiə"
+  },
+  "crucial": {
+    "us": "ˈkruːʃəl",
+    "uk": "ˈkruːʃəl"
+  },
+  "regarding": {
+    "us": "rɪˈɡɑrdɪŋ",
+    "uk": "rɪˈɡɑːdɪŋ"
+  },
+  "pool": {
+    "us": "puːl",
+    "uk": "puːl"
+  },
+  "fit": {
+    "us": "fɪt",
+    "uk": "fɪt"
+  },
+  "probably": {
+    "us": "ˈprɑbəˌbliː",
+    "uk": "ˈprɒbəbli"
+  },
+  "reform": {
+    "us": "rɪˈfɔrm",
+    "uk": "rɪˈfɔːm"
+  },
+  "above all": {
+    "us": "əˈbʌv ɔl",
+    "uk": "əˈbʌv ɔːl"
+  },
+  "disappointed": {
+    "us": "ˌdɪsəˈpɔɪntɪd",
+    "uk": "ˌdɪsəˈpɔɪntɪd"
+  },
+  "chat": {
+    "us": "tʃæt",
+    "uk": "tʃæt"
+  },
+  "unable": {
+    "us": "ʌnˈeɪbəl",
+    "uk": "ʌnˈeɪbəl"
+  },
+  "spread": {
+    "us": "sprɛd",
+    "uk": "sprɛd"
+  },
+  "thus": {
+    "us": "ðʌs",
+    "uk": "ðʌs"
+  },
+  "item": {
+    "us": "ˈaɪtəm",
+    "uk": "ˈaɪtəm"
+  },
+  "environmental": {
+    "us": "ɪnˌvaɪrənˈmɛntəl",
+    "uk": "ɛnˌvaɪrənˈmɛntəl"
+  },
+  "useless": {
+    "us": "ˈjuːsləs",
+    "uk": "ˈjuːsləs"
+  },
+  "additional": {
+    "us": "əˈdɪʃənəl",
+    "uk": "əˈdɪʃənəl"
+  },
+  "realistic": {
+    "us": "ˌriːəˈlɪstɪk",
+    "uk": "riəˈlɪstɪk"
+  },
+  "as a result": {
+    "us": "æz ə rɪˈzʌlt",
+    "uk": "æz ə rɪˈzʌlt"
+  },
+  "provision": {
+    "us": "prəˈvɪʒən",
+    "uk": "prəˈvɪʒən"
+  },
+  "ordinary": {
+    "us": "ˈɔrdəˌnɛri",
+    "uk": "ˈɔːdɪnəri"
+  },
+  "fire": {
+    "us": "ˈfaɪɚ",
+    "uk": "ˈfaɪə"
+  },
+  "shared": {
+    "us": "ʃɛrd",
+    "uk": "ˈʃeəd"
+  },
+  "artificial": {
+    "us": "ˌɑrtəˈfɪʃəl",
+    "uk": "ˌɑːtɪˈfɪʃəl"
+  },
+  "insist": {
+    "us": "ˌɪnˈsɪst",
+    "uk": "ɪnˈsɪst"
+  },
+  "colleague": {
+    "us": "ˈkɑliːɡ",
+    "uk": "ˈkɒliːɡ"
+  },
+  "company": {
+    "us": "ˈkʌmpəˌniː",
+    "uk": "ˈkʌmpəni"
+  },
+  "real": {
+    "us": "ˈriːəl",
+    "uk": "rɪəl"
+  },
+  "detail": {
+    "us": "ˈdiːteɪl",
+    "uk": "ˈdiːteɪl"
+  },
+  "sustainability": {
+    "us": "səˌsteɪnəˈbɪlɪti",
+    "uk": "səsˌteɪnəˈbɪlɪti"
+  },
+  "gap": {
+    "us": "ɡæp",
+    "uk": "ɡæp"
+  },
+  "matter": {
+    "us": "ˈmætɚ",
+    "uk": "ˈmætə"
+  },
+  "copy": {
+    "us": "ˈkɑpi",
+    "uk": "ˈkɒpi"
+  },
+  "definition": {
+    "us": "ˌdɛfəˈnɪʃən",
+    "uk": "ˌdɛfɪˈnɪʃən"
+  },
+  "since": {
+    "us": "sɪns",
+    "uk": "sɪns"
+  },
+  "project": {
+    "us": "ˈprɑdʒɛkt",
+    "uk": "ˈprɒdʒɛkt"
+  },
+  "salary": {
+    "us": "ˈsælɚi",
+    "uk": "ˈsæləri"
+  },
+  "infrastructure": {
+    "us": "ˌɪnfrəˈstrʌktʃɚ",
+    "uk": "ˈɪnfrəstrʌktʃə"
+  },
+  "respondent": {
+    "us": "rɪˈspɑndənt",
+    "uk": "rɪsˈpɒndənt"
+  },
+  "combine": {
+    "us": "kəmˈbaɪn",
+    "uk": "kəmˈbaɪn"
+  },
+  "forest": {
+    "us": "ˈfɔrɪst",
+    "uk": "ˈfɒrɪst"
+  },
+  "fare": {
+    "us": "fɛr",
+    "uk": "ˈfeə"
+  },
+  "point out": {
+    "us": "pɔɪnt aʊt",
+    "uk": "pɔɪnt aʊt"
+  },
+  "user": {
+    "us": "ˈjuːzɚ",
+    "uk": "ˈjuːzə"
+  },
+  "exhibit": {
+    "us": "ɪɡˈzɪbɪt",
+    "uk": "ɛɡˈzɪbɪt"
+  },
+  "post": {
+    "us": "poʊst",
+    "uk": "pəʊst"
+  },
+  "deliver": {
+    "us": "dɪˈlɪvɚ",
+    "uk": "dɪˈlɪvə"
+  },
+  "random": {
+    "us": "ˈrændəm",
+    "uk": "ˈrændəm"
+  },
+  "act": {
+    "us": "ækt",
+    "uk": "ækt"
+  },
+  "plus": {
+    "us": "plʌs",
+    "uk": "plʌs"
+  },
+  "visitor": {
+    "us": "ˈvɪzɪtɚ",
+    "uk": "ˈvɪzɪtə"
+  },
+  "native": {
+    "us": "ˈneɪtɪv",
+    "uk": "ˈneɪtɪv"
+  },
+  "senior": {
+    "us": "ˈsiːnjɚ",
+    "uk": "ˈsiːnjə"
+  },
+  "embrace": {
+    "us": "ɪmˈbreɪs",
+    "uk": "ɛmˈbreɪs"
+  },
+  "unique": {
+    "us": "juːˈniːk",
+    "uk": "juːˈniːk"
+  },
+  "enthusiastic": {
+    "us": "ɪnˌθuːziːˈæstɪk",
+    "uk": "ɛnθˌjuːzɪˈæstɪk"
+  },
+  "per": {
+    "us": "pɝ",
+    "uk": "pɜː"
+  },
+  "security": {
+    "us": "sɪkˈjʊrəti",
+    "uk": "sɪˈkjɔːrɪti"
+  },
+  "ideal": {
+    "us": "aɪˈdiːl",
+    "uk": "aɪˈdiəl"
+  },
+  "search": {
+    "us": "sɝtʃ",
+    "uk": "sɜːtʃ"
+  },
+  "reluctance": {
+    "us": "rɪˈlʌktəns",
+    "uk": "rɪˈlʌktəns"
+  },
+  "tendency": {
+    "us": "ˈtɛndənsi",
+    "uk": "ˈtɛndənsi"
+  },
+  "feeling": {
+    "us": "ˈfiːlɪŋ",
+    "uk": "ˈfiːlɪŋ"
+  },
+  "trace": {
+    "us": "treɪs",
+    "uk": "treɪs"
+  },
+  "relax": {
+    "us": "rɪˈlæks",
+    "uk": "rɪˈlæks"
+  },
+  "rest": {
+    "us": "rɛst",
+    "uk": "rɛst"
+  },
+  "employer": {
+    "us": "ɪmˈplɔɪɚ",
+    "uk": "ɛmˈplɔɪə"
+  },
+  "strict": {
+    "us": "strɪkt",
+    "uk": "strɪkt"
+  },
+  "qualified": {
+    "us": "ˈkwɑləˌfaɪd",
+    "uk": "ˈkwɒlɪfaɪd"
+  },
+  "add": {
+    "us": "æd",
+    "uk": "æd"
+  },
+  "profession": {
+    "us": "prəˈfɛʃən",
+    "uk": "prəˈfɛʃən"
+  },
+  "corporate": {
+    "us": "ˈkɔrpɚət",
+    "uk": "ˈkɔːpərət"
+  },
+  "signature": {
+    "us": "ˈsɪɡnətʃɚ",
+    "uk": "ˈsɪɡnɪtʃə"
+  },
+  "advantage": {
+    "us": "ædˈvæntɪdʒ",
+    "uk": "ədˈvɑːntɪdʒ"
+  },
+  "reasoning": {
+    "us": "ˈriːzənɪŋ",
+    "uk": "ˈriːzənɪŋ"
+  },
+  "study": {
+    "us": "ˈstʌdi",
+    "uk": "ˈstʌdi"
+  },
+  "distance": {
+    "us": "ˈdɪstəns",
+    "uk": "ˈdɪstəns"
+  },
+  "creativity": {
+    "us": "ˌkriːeɪˈtɪvəti",
+    "uk": "kriˌːeɪˈtɪvɪti"
+  },
+  "strong": {
+    "us": "strɔŋ",
+    "uk": "strɒŋ"
+  },
+  "throughout": {
+    "us": "θruːˈaʊt",
+    "uk": "θruˈːaʊt"
+  },
+  "reserve": {
+    "us": "rɪˈzɝv",
+    "uk": "rɪˈzɜːv"
+  },
+  "conduct": {
+    "us": "kənˈdʌkt",
+    "uk": "kənˈdʌkt"
+  },
+  "entire": {
+    "us": "ɪnˈtaɪɚ",
+    "uk": "ɛnˈtaɪə"
+  },
+  "experiment": {
+    "us": "ɪkˈspɛrəmənt",
+    "uk": "ɛksˈpɛrɪmənt"
+  },
+  "test": {
+    "us": "tɛst",
+    "uk": "tɛst"
+  },
+  "enforcement": {
+    "us": "ɛnˈfɔrsmənt",
+    "uk": "ɛnˈfɔːsmənt"
+  },
+  "marketing": {
+    "us": "ˈmɑrkətɪŋ",
+    "uk": "ˈmɑːkɪtɪŋ"
+  },
+  "advertising": {
+    "us": "ˈædvɚˌtaɪzɪŋ",
+    "uk": "ˈædvətaɪzɪŋ"
+  },
+  "currently": {
+    "us": "ˈkɝəntli",
+    "uk": "ˈkʌrəntli"
+  },
+  "conflict": {
+    "us": "ˈkɑnflɪkt",
+    "uk": "ˈkɒnflɪkt"
+  },
+  "surprising": {
+    "us": "sɚˈpraɪzɪŋ",
+    "uk": "səˈpraɪzɪŋ"
+  },
+  "adequate": {
+    "us": "ˈædəkwət",
+    "uk": "ˈædɪkwət"
+  },
+  "interpret": {
+    "us": "ˌɪnˈtɝprət",
+    "uk": "ɪnˈtɜːprɪt"
+  },
+  "criticism": {
+    "us": "ˈkrɪtɪˌsɪzəm",
+    "uk": "ˈkrɪtɪsɪzəm"
+  },
+  "capability": {
+    "us": "ˌkeɪpəˈbɪləti",
+    "uk": "ˌkeɪpəˈbɪlɪti"
+  },
+  "intuition": {
+    "us": "ˌɪntuːˈɪʃən",
+    "uk": "ɪntjuˈːɪʃən"
+  },
+  "collect": {
+    "us": "kəˈlɛkt",
+    "uk": "kəˈlɛkt"
+  },
+  "entry": {
+    "us": "ˈɛntri",
+    "uk": "ˈɛntri"
+  },
+  "class": {
+    "us": "klæs",
+    "uk": "klɑːs"
+  },
+  "insurance": {
+    "us": "ˌɪnˈʃʊrəns",
+    "uk": "ɪnˈʃɔːrəns"
+  },
+  "typical": {
+    "us": "ˈtɪpɪkəl",
+    "uk": "ˈtɪpɪkəl"
+  },
+  "frame": {
+    "us": "freɪm",
+    "uk": "freɪm"
+  },
+  "solve": {
+    "us": "sɑlv",
+    "uk": "sɒlv"
+  },
+  "different": {
+    "us": "ˈdɪfɚənt",
+    "uk": "ˈdɪfrənt"
+  },
+  "simple": {
+    "us": "ˈsɪmpəl",
+    "uk": "ˈsɪmpəl"
+  },
+  "anxious": {
+    "us": "ˈæŋkʃəs",
+    "uk": "ˈæŋʃəs"
+  },
+  "safety": {
+    "us": "ˈseɪfti",
+    "uk": "ˈseɪfti"
+  },
+  "expense": {
+    "us": "ɪkˈspɛns",
+    "uk": "ɛksˈpɛns"
+  },
+  "receive": {
+    "us": "rɪˈsiːv",
+    "uk": "rɪˈsiːv"
+  },
+  "confuse": {
+    "us": "kənˈfjuːz",
+    "uk": "kənˈfjuːz"
+  },
+  "regard": {
+    "us": "rɪˈɡɑrd",
+    "uk": "rɪˈɡɑːd"
+  },
+  "symptom": {
+    "us": "ˈsɪmptəm",
+    "uk": "ˈsɪmptəm"
+  },
+  "educational": {
+    "us": "ˌɛdʒjuːˈkeɪʃənəl",
+    "uk": "ˌɛdʒuːˈkeɪʃənəl"
+  },
+  "possibly": {
+    "us": "ˈpɑsəbli",
+    "uk": "ˈpɒsəbli"
+  },
+  "treatment": {
+    "us": "ˈtriːtmənt",
+    "uk": "ˈtriːtmənt"
+  },
+  "proposal": {
+    "us": "prəˈpoʊzəl",
+    "uk": "prəˈpəʊzəl"
+  },
+  "brain": {
+    "us": "breɪn",
+    "uk": "breɪn"
+  },
+  "engage": {
+    "us": "ɛnˈɡeɪdʒ",
+    "uk": "ɛnˈɡeɪdʒ"
+  },
+  "rather": {
+    "us": "ˈræðɚ",
+    "uk": "ˈrɑːðə"
+  },
+  "exciting": {
+    "us": "ɪkˈsaɪtɪŋ",
+    "uk": "ɛkˈsaɪtɪŋ"
+  },
+  "lesson": {
+    "us": "ˈlɛsən",
+    "uk": "ˈlɛsən"
+  },
+  "happen": {
+    "us": "ˈhæpən",
+    "uk": "ˈhæpən"
+  },
+  "fate": {
+    "us": "feɪt",
+    "uk": "feɪt"
+  },
+  "series": {
+    "us": "ˈsɪriːz",
+    "uk": "ˈsiəriz"
+  },
+  "manager": {
+    "us": "ˈmænɪdʒɚ",
+    "uk": "ˈmænɪdʒə"
+  },
+  "accountable": {
+    "us": "əˈkaʊntəbəl",
+    "uk": "əˈkaʊntəbəl"
+  },
+  "classify": {
+    "us": "ˈklæsəˌfaɪ",
+    "uk": "ˈklæsɪfaɪ"
+  },
+  "opt": {
+    "us": "ɑpt",
+    "uk": "ɒpt"
+  },
+  "believe": {
+    "us": "bɪˈliːv",
+    "uk": "bɪˈliːv"
+  },
+  "industry": {
+    "us": "ˈɪndəstri",
+    "uk": "ˈɪndʌstri"
+  },
+  "transport": {
+    "us": "trænˈspɔrt",
+    "uk": "trænˈspɔːt"
+  },
+  "general": {
+    "us": "ˈdʒɛnɚəl",
+    "uk": "ˈdʒɛnərəl"
+  },
+  "overall": {
+    "us": "ˌoʊvɚˈɔl",
+    "uk": "ˌəʊvərˈɔːl"
+  },
+  "unfair": {
+    "us": "ʌnˈfɛr",
+    "uk": "ʌnˈfeə"
+  },
+  "directly": {
+    "us": "dɪˈrɛktli",
+    "uk": "dɪˈrɛktli"
+  },
+  "author": {
+    "us": "ˈɔθɚ",
+    "uk": "ˈɔːθə"
+  },
+  "psychologist": {
+    "us": "saɪˈkɑlədʒəst",
+    "uk": "saɪˈkɒlədˌʒɪst"
+  },
+  "steady": {
+    "us": "ˈstɛdi",
+    "uk": "ˈstɛdi"
+  },
+  "miss": {
+    "us": "mɪs",
+    "uk": "mɪs"
+  },
+  "evolutionary": {
+    "us": "ˌiːvoʊˈluːʃəˌnɛri",
+    "uk": "ɪvəˈluːʃənəri"
+  },
+  "provider": {
+    "us": "prəˈvaɪdɚ",
+    "uk": "prəˈvaɪdə"
+  },
+  "profitable": {
+    "us": "ˈprɑfətəbəl",
+    "uk": "ˈprɒfɪtəbəl"
+  },
+  "inevitably": {
+    "us": "ˌɪˈnɛvətəbli",
+    "uk": "ɪˈnɛvɪtəbli"
+  },
+  "site": {
+    "us": "saɪt",
+    "uk": "saɪt"
+  },
+  "advanced": {
+    "us": "ədˈvænst",
+    "uk": "ədˈvænst"
+  },
+  "genuine": {
+    "us": "ˈdʒɛnjuɪn",
+    "uk": "ˈdʒɛnjuɪn"
+  },
+  "diet": {
+    "us": "ˈdaɪət",
+    "uk": "ˈdaɪət"
+  },
+  "only": {
+    "us": "ˈoʊnli",
+    "uk": "ˈəʊnli"
+  },
+  "danger": {
+    "us": "ˈdeɪndʒɚ",
+    "uk": "ˈdeɪndʒə"
+  },
+  "addition": {
+    "us": "əˈdɪʃən",
+    "uk": "əˈdɪʃən"
+  },
+  "highly": {
+    "us": "ˈhaɪli",
+    "uk": "ˈhaɪli"
+  },
+  "easy": {
+    "us": "ˈiːzi",
+    "uk": "ˈiːzi"
+  },
+  "generally": {
+    "us": "ˈdʒɛnrəli",
+    "uk": "ˈdʒɛnərəli"
+  },
+  "around": {
+    "us": "əˈraʊnd",
+    "uk": "əˈraʊnd"
+  },
+  "safeguard": {
+    "us": "ˈseɪfˌɡɑrd",
+    "uk": "ˈseɪfɡɑːd"
+  },
+  "commonly": {
+    "us": "ˈkɑmənli",
+    "uk": "ˈkɒmənli"
+  },
+  "steadily": {
+    "us": "ˈstɛdəli",
+    "uk": "ˈstɛdɪli"
+  },
+  "retire": {
+    "us": "rɪˈtaɪr",
+    "uk": "rɪˈtaɪə"
+  },
+  "double": {
+    "us": "ˈdʌbəl",
+    "uk": "ˈdʌbəl"
+  },
+  "friendly": {
+    "us": "ˈfrɛndli",
+    "uk": "ˈfrɛndli"
+  },
+  "pleasant": {
+    "us": "ˈplɛzənt",
+    "uk": "ˈplɛzənt"
+  },
+  "make sense": {
+    "us": "meɪk sɛns",
+    "uk": "meɪk sɛns"
+  },
+  "simplify": {
+    "us": "ˈsɪmpləˌfaɪ",
+    "uk": "ˈsɪmplɪfaɪ"
+  },
+  "thriving": {
+    "us": "ˈθraɪvɪŋ",
+    "uk": "ˈθraɪvɪŋ"
+  },
+  "slowly": {
+    "us": "ˈsloʊli",
+    "uk": "ˈsləʊli"
+  },
+  "intellectual": {
+    "us": "ˌɪntəˈlɛktʃuːəl",
+    "uk": "ˌɪntəˈlɛktʃuːəl"
+  },
+  "percentage": {
+    "us": "pɚˈsɛntɪdʒ",
+    "uk": "pəˈsɛntɪdʒ"
+  },
+  "commercial": {
+    "us": "kəˈmɝʃəl",
+    "uk": "kəˈmɜːʃəl"
+  },
+  "maximize": {
+    "us": "ˈmæksɪmaɪz",
+    "uk": "ˈmæksɪmaɪz"
+  },
+  "diversity": {
+    "us": "daɪˈvɝsɪti",
+    "uk": "daɪˈvɜːsɪti"
+  },
+  "statistics": {
+    "us": "stəˈtɪstɪks",
+    "uk": "stəˈtɪstɪks"
+  },
+  "beauty": {
+    "us": "ˈbjuːti",
+    "uk": "ˈbjuːti"
+  },
+  "strange": {
+    "us": "streɪndʒ",
+    "uk": "streɪndʒ"
+  },
+  "estimate": {
+    "us": "ˈɛstɪmət",
+    "uk": "ˈɛstɪmət"
+  },
+  "simply": {
+    "us": "ˈsɪmpli",
+    "uk": "ˈsɪmpli"
+  },
+  "soil": {
+    "us": "sɔɪl",
+    "uk": "sɔɪl"
+  },
+  "undercut": {
+    "us": "ˌʌndɚˈkʌt",
+    "uk": "ˌʌndəˈkʌt"
+  },
+  "useful": {
+    "us": "ˈjuːsfəl",
+    "uk": "ˈjuːsfəl"
+  },
+  "basic": {
+    "us": "ˈbeɪsɪk",
+    "uk": "ˈbeɪsɪk"
+  },
+  "grow": {
+    "us": "ɡroʊ",
+    "uk": "ɡrəʊ"
+  },
+  "push": {
+    "us": "pʊʃ",
+    "uk": "pʊʃ"
+  },
+  "actually": {
+    "us": "ˈækˌtʃuːəli",
+    "uk": "ˈæktʃuːəli"
+  },
+  "discovery": {
+    "us": "dɪˈskʌvɚi",
+    "uk": "dɪˈskʌvəri"
+  },
+  "character": {
+    "us": "ˈkɛrɪktɚ",
+    "uk": "ˈkærɪktə"
+  },
+  "founder": {
+    "us": "ˈfaʊndɚ",
+    "uk": "ˈfaʊndə"
+  },
+  "moving": {
+    "us": "ˈmuːvɪŋ",
+    "uk": "ˈmuːvɪŋ"
+  },
+  "road": {
+    "us": "roʊd",
+    "uk": "rəʊd"
+  },
+  "relationship": {
+    "us": "riːˈleɪʃənˌʃɪp",
+    "uk": "rɪˈleɪʃənˌʃɪp"
+  },
+  "related": {
+    "us": "rɪˈleɪtɪd",
+    "uk": "rɪˈleɪtɪd"
+  },
+  "ability": {
+    "us": "əˈbɪləˌtiː",
+    "uk": "əˈbɪləˌti"
+  },
+  "personality": {
+    "us": "ˌpɝsəˈnælɪti",
+    "uk": "ˌpɜːsəˈnælɪti"
+  },
+  "release": {
+    "us": "rɪˈliːs",
+    "uk": "rɪˈliːs"
+  },
+  "moral": {
+    "us": "ˈmɔrəl",
+    "uk": "ˈmɒrəl"
+  },
+  "deception": {
+    "us": "dɪˈsɛpʃən",
+    "uk": "dɪˈsɛpʃən"
+  },
+  "appear": {
+    "us": "əˈpɪr",
+    "uk": "əˈpiə"
+  },
+  "score": {
+    "us": "skɔr",
+    "uk": "skɔː"
+  },
+  "lie": {
+    "us": "laɪ",
+    "uk": "laɪ"
+  },
+  "understand": {
+    "us": "ˌʌndɚˈstænd",
+    "uk": "ˌʌndəˈstænd"
+  },
+  "victim": {
+    "us": "ˈvɪktɪm",
+    "uk": "ˈvɪktɪm"
+  },
+  "coalition": {
+    "us": "ˌkoʊəˈlɪʃən",
+    "uk": "ˌkəʊəˈlɪʃən"
+  },
+  "indeed": {
+    "us": "ˌɪnˈdiːd",
+    "uk": "ˌɪnˈdiːd"
+  },
+  "pursue": {
+    "us": "pɚˈsuː",
+    "uk": "pəsˈjuː"
+  },
+  "go by": {
+    "us": "ɡoʊ baɪ",
+    "uk": "ɡəʊ baɪ"
+  },
+  "properly": {
+    "us": "ˈprɑpɚli",
+    "uk": "ˈprɒpəli"
+  },
+  "roughly": {
+    "us": "ˈrʌfli",
+    "uk": "ˈrʌfli"
+  },
+  "discussion": {
+    "us": "dɪˈskʌʃən",
+    "uk": "dɪsˈkʌʃən"
+  },
+  "century": {
+    "us": "ˈsɛntʃɚi",
+    "uk": "ˈsɛntʃəri"
+  },
+  "agent": {
+    "us": "ˈeɪdʒənt",
+    "uk": "ˈeɪdʒənt"
+  },
+  "obvious": {
+    "us": "ˈɑbviːəs",
+    "uk": "ˈɒbvɪəs"
+  },
+  "proud": {
+    "us": "praʊd",
+    "uk": "praʊd"
+  },
+  "free": {
+    "us": "friː",
+    "uk": "friː"
+  },
+  "notion": {
+    "us": "ˈnoʊʃən",
+    "uk": "ˈnəʊʃən"
+  },
+  "taxpayer": {
+    "us": "ˈtækˌspeɪɚ",
+    "uk": "ˈtækspeɪə"
+  },
+  "majority": {
+    "us": "məˈdʒɔrəti",
+    "uk": "məˈdʒɒrɪˌti"
+  },
+  "tiny": {
+    "us": "ˈtaɪni",
+    "uk": "ˈtaɪni"
+  },
+  "courage": {
+    "us": "ˈkɝɪdʒ",
+    "uk": "ˈkʌrɪdʒ"
+  },
+  "warning": {
+    "us": "ˈwɔrnɪŋ",
+    "uk": "ˈwɔːnɪŋ"
+  },
+  "yield": {
+    "us": "jiːld",
+    "uk": "jiːld"
+  },
+  "pause": {
+    "us": "pɔz",
+    "uk": "pɔːz"
+  },
+  "huge": {
+    "us": "hjuːdʒ",
+    "uk": "hjuːdʒ"
+  },
+  "previously": {
+    "us": "ˈpriːviːəsli",
+    "uk": "ˈpriːvɪəsli"
+  },
+  "biological": {
+    "us": "ˌbaɪəˈlɑdʒɪkəl",
+    "uk": "ˌbaɪəˈlɒdʒɪkəl"
+  },
+  "nature": {
+    "us": "ˈneɪtʃɚ",
+    "uk": "ˈneɪtʃə"
+  },
+  "lifestyle": {
+    "us": "ˈlaɪfˌstaɪl",
+    "uk": "ˈlaɪfstaɪl"
+  },
+  "seem": {
+    "us": "siːm",
+    "uk": "siːm"
+  },
+  "dominance": {
+    "us": "ˈdɑmənəns",
+    "uk": "ˈdɒmɪnəns"
+  },
+  "unreasonable": {
+    "us": "ʌnˈriːznəbəl",
+    "uk": "ʌnˈriːzənəbəl"
+  },
+  "deep": {
+    "us": "diːp",
+    "uk": "diːp"
+  },
+  "domestication": {
+    "us": "dəˌmɛstəˈkeɪʃən",
+    "uk": "dəˌmɛstɪˈkeɪʃən"
+  },
+  "attendant": {
+    "us": "əˈtɛndənt",
+    "uk": "əˈtɛndənt"
+  },
+  "point": {
+    "us": "pɔɪnt",
+    "uk": "pɔɪnt"
+  },
+  "sophisticated": {
+    "us": "səˈfɪstɪkeɪtɪd",
+    "uk": "səˈfɪstɪkeɪtɪd"
+  },
+  "puzzled": {
+    "us": "ˈpʌzəld",
+    "uk": "ˈpʌzəld"
+  },
+  "rewrite": {
+    "us": "ˌriːˈraɪt",
+    "uk": "ˌriːˈraɪt"
+  },
+  "sensible": {
+    "us": "ˈsɛnsəbəl",
+    "uk": "ˈsɛnsəbəl"
+  },
+  "contact": {
+    "us": "ˈkɑntækt",
+    "uk": "ˈkɒntækt"
+  },
+  "postgraduate": {
+    "us": "ˌpoʊstˈɡrædʒuət",
+    "uk": "ˌpəʊstˈɡrædʒuət"
+  },
+  "stranger": {
+    "us": "ˈstreɪndʒɚ",
+    "uk": "ˈstreɪndʒə"
+  },
+  "endeavour": {
+    "us": "ɪnˈdɛvɚ",
+    "uk": "ɛnˈdɛvə"
+  },
+  "triumph": {
+    "us": "ˈtraɪəmf",
+    "uk": "ˈtraɪʌmf"
+  },
+  "instruction": {
+    "us": "ˌɪnˈstrʌkʃən",
+    "uk": "ɪnsˈtrʌkʃən"
+  },
+  "efficient": {
+    "us": "ɪˈfɪʃənt",
+    "uk": "ɪˈfɪʃənt"
+  },
+  "explicit": {
+    "us": "ɪksˈplɪsət",
+    "uk": "ɛksˈplɪsɪt"
+  },
+  "propose": {
+    "us": "prəˈpoʊz",
+    "uk": "prəˈpəʊz"
+  },
+  "genetic": {
+    "us": "dʒəˈnɛtɪk",
+    "uk": "dʒɛˈnɛtɪk"
+  },
+  "strive": {
+    "us": "straɪv",
+    "uk": "straɪv"
+  },
+  "till": {
+    "us": "tɪl",
+    "uk": "tɪl"
+  },
+  "lessen": {
+    "us": "ˈlɛsən",
+    "uk": "ˈlɛsən"
+  },
+  "traditional": {
+    "us": "trəˈdɪʃənəl",
+    "uk": "trəˈdɪʃənəl"
+  },
+  "important": {
+    "us": "ˌɪmˈpɔrtənt",
+    "uk": "ɪmˈpɔːtənt"
+  },
+  "busy": {
+    "us": "ˈbɪzi",
+    "uk": "ˈbɪzi"
+  },
+  "miracle": {
+    "us": "ˈmɪrəkəl",
+    "uk": "ˈmɪrəkəl"
+  },
+  "adaptability": {
+    "us": "əˌdæptəˈbɪləti",
+    "uk": "əˌdæptəˈbɪlɪti"
+  },
+  "effectiveness": {
+    "us": "ɪˈfɛktɪvnəs",
+    "uk": "ɪˈfɛktɪvnəs"
+  },
+  "donation": {
+    "us": "doʊˈneɪʃən",
+    "uk": "dəʊˈneɪʃən"
+  },
+  "enjoy": {
+    "us": "ɪnˈdʒɔɪ",
+    "uk": "ɛnˈdʒɔɪ"
+  },
+  "activity": {
+    "us": "ækˈtɪvɪti",
+    "uk": "ækˈtɪvɪti"
+  },
+  "continue": {
+    "us": "kənˈtɪnjuː",
+    "uk": "kənˈtɪnjuː"
+  },
+  "exercise": {
+    "us": "ˈɛksɚˌsaɪz",
+    "uk": "ˈɛksəsaɪz"
+  },
+  "succeed": {
+    "us": "səkˈsiːd",
+    "uk": "səkˈsiːd"
+  },
+  "occur": {
+    "us": "əˈkɝ",
+    "uk": "əˈkɜː"
+  },
+  "hard": {
+    "us": "hɑrd",
+    "uk": "hɑːd"
+  },
+  "suspect": {
+    "us": "səˈspɛkt",
+    "uk": "səˈspɛkt"
+  },
+  "necessarily": {
+    "us": "ˌnɛsəˈsɛrəli",
+    "uk": "ˌnɛsɪˈsɛrəli"
+  },
+  "neither": {
+    "us": "ˈnaɪðɚ",
+    "uk": "ˈnaɪðə"
+  },
+  "group": {
+    "us": "ɡruːp",
+    "uk": "ɡruːp"
+  },
+  "travel": {
+    "us": "ˈtrævəl",
+    "uk": "ˈtrævəl"
+  },
+  "technique": {
+    "us": "tɛkˈniːk",
+    "uk": "tɛkˈniːk"
+  },
+  "on the other hand": {
+    "us": "ɑn ði ˈʌðɚ hænd",
+    "uk": "ɒn ði ˈʌðə hænd"
+  },
+  "bear": {
+    "us": "bɛr",
+    "uk": "ˈbeə"
+  },
+  "convention": {
+    "us": "kənˈvɛnʃən",
+    "uk": "kənˈvɛnʃən"
+  },
+  "tool": {
+    "us": "tuːl",
+    "uk": "tuːl"
+  },
+  "exaggerate": {
+    "us": "ɪɡˈzædʒɚˌeɪt",
+    "uk": "ɛɡˈzædʒəˌreɪt"
+  },
+  "selective": {
+    "us": "səˈlɛktɪv",
+    "uk": "sɪˈlɛktɪv"
+  },
+  "dilemma": {
+    "us": "dɪˈlɛmə",
+    "uk": "daɪˈlɛmə"
+  },
+  "revolutionary": {
+    "us": "ˌrɛvəˈluːʃəˌnɛri",
+    "uk": "ˌrɛvəˈluːʃənəri"
+  },
+  "unauthorized": {
+    "us": "ʌnˈɔθəraɪzd",
+    "uk": "ʌnˈɔːθəraɪzd"
+  },
+  "domestic": {
+    "us": "dəˈmɛstɪk",
+    "uk": "dəˈmɛstɪk"
+  },
+  "fluctuating": {
+    "us": "ˈflʌktʃəˌweɪtɪŋ",
+    "uk": "ˈflʌktʃuːeɪtɪŋ"
+  },
+  "productive": {
+    "us": "prəˈdʌktɪv",
+    "uk": "prəˈdʌktɪv"
+  },
+  "legitimate": {
+    "us": "lɪˈdʒɪtəmət",
+    "uk": "lɪˈdʒɪtəmət"
+  },
+  "diminish": {
+    "us": "dɪˈmɪnɪʃ",
+    "uk": "dɪˈmɪnɪʃ"
+  },
+  "tangible": {
+    "us": "ˈtændʒəbəl",
+    "uk": "ˈtændʒəbəl"
+  },
+  "optional": {
+    "us": "ˈɑpʃənəl",
+    "uk": "ˈɒpʃənəl"
+  },
+  "lure": {
+    "us": "lʊr",
+    "uk": "lɔː"
+  },
+  "revive": {
+    "us": "rɪˈvaɪv",
+    "uk": "rɪˈvaɪv"
+  },
+  "prescribed": {
+    "us": "priːsˈkraɪbd",
+    "uk": "prɪsˈkraɪbd"
+  },
+  "diversified": {
+    "us": "daɪˈvɝsəˌfaɪd",
+    "uk": "daɪˈvɜːsɪˌfaɪd"
+  },
+  "worse": {
+    "us": "wɝs",
+    "uk": "wɜːs"
+  },
+  "formidable": {
+    "us": "ˈfɔrmədəbəl",
+    "uk": "fɔːˈmɪdəbəl"
+  },
+  "obsolete": {
+    "us": "ˈɑbsəˌliːt",
+    "uk": "ˈɒbsəliːt"
+  },
+  "inaccessible": {
+    "us": "ˌɪnəkˈsɛsəbəl",
+    "uk": "ɪnəkˈsɛsəbəl"
+  },
+  "conflicting": {
+    "us": "kənˈflɪktɪŋ",
+    "uk": "kənˈflɪktɪŋ"
+  },
+  "enormous": {
+    "us": "ɪˈnɔrmɪs",
+    "uk": "ɪˈnɔːməs"
+  },
+  "safe": {
+    "us": "seɪf",
+    "uk": "seɪf"
+  },
+  "grave": {
+    "us": "ɡreɪv",
+    "uk": "ɡreɪv"
+  }
+}

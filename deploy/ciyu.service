@@ -1,0 +1,21 @@
+[Unit]
+Description=Ciyu vocabulary study
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=ciyu
+StateDirectoryMode=0700
+EnvironmentFile=/etc/ciyu.env
+Environment=ADDR=127.0.0.1:8080 DATA_DIR=/var/lib/ciyu
+ExecStart=/usr/local/bin/ciyu
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

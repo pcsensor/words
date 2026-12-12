@@ -1,0 +1,16 @@
+services:
+  words:
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_PASSWORD: "${APP_PASSWORD:?Set APP_PASSWORD in .env}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - progress:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  progress:
