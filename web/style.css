@@ -248,6 +248,11 @@ em{color:var(--teal);font-family:Georgia,serif;margin-right:6px}
  .bookmark b{font-size:clamp(18px,5.2vw,23px);max-width:62%}
 }
 .scope{color:#53717b;font-size:14px}
+.scopeActions{display:inline-flex;gap:12px;align-items:center}
+.practice>.row{flex-wrap:wrap}
+.rangeBanner{margin-bottom:18px}
+.rangeActions{display:flex;gap:14px;align-items:center;flex:none}
+.rangeActions .primary{min-height:40px;padding:0 16px;font-size:14px}
 .ipa{display:block;margin-top:9px;font:19px/1.4 "Arial","Helvetica Neue","DejaVu Sans",sans-serif;letter-spacing:.2px;color:#546b77;overflow-wrap:anywhere}
 .ipa small{font:500 12px/1.4 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;vertical-align:2px;color:#627b86}
 .bookmark{gap:1px;margin:15px 0 20px}
@@ -331,4 +336,8 @@ em{color:var(--teal);font-family:Georgia,serif;margin-right:6px}
  .bookList>.row{flex-wrap:wrap}
  .bookList .primary svg{display:none}
  .shelf a>svg{width:13px}
+}
+@media(max-width:740px){
+ .rangeBanner .row{flex-wrap:wrap}
+ .scopeActions{gap:8px}
 }

@@ -54,16 +54,23 @@ type Day struct {
 	Quiz        int `json:"quiz"`
 	Correct     int `json:"correct"`
 }
+type PracticeRange struct {
+	Start int `json:"start"`
+	End   int `json:"end"`
+}
 type State struct {
 	BookNext      [4]int `json:"bookNext"`
 	SequenceStart *int   `json:"sequenceStart,omitempty"`
 	PlanEnabled   bool   `json:"planEnabled"`
 	// Zero-based position. Before the first sequential session, follow the first unseen word.
-	Cursor   int            `json:"cursor"`
-	Revision int            `json:"revision"`
-	Goal     int            `json:"goal"`
-	Cards    map[int]Card   `json:"cards"`
-	Days     map[string]Day `json:"days"`
+	Cursor           int            `json:"cursor"`
+	Revision         int            `json:"revision"`
+	Goal             int            `json:"goal"`
+	PracticePerRound int            `json:"practicePerRound"`
+	PracticeWindow   int            `json:"practiceWindow"`
+	PracticeRange    *PracticeRange `json:"practiceRange,omitempty"`
+	Cards            map[int]Card   `json:"cards"`
+	Days             map[string]Day `json:"days"`
 }
 type View struct {
 	State
@@ -76,6 +83,8 @@ type View struct {
 type Action struct {
 	Book        *int   `json:"book,omitempty"`
 	PlanEnabled *bool  `json:"planEnabled,omitempty"`
+	PerRound    *int   `json:"perRound,omitempty"`
+	Window      *int   `json:"window,omitempty"`
 	Revision    int    `json:"revision"`
 	Type        string `json:"type"`
 	ID          int    `json:"id"`
@@ -90,7 +99,7 @@ type Server struct {
 }
 
 func openServer(dir string) (*Server, error) {
-	s := &Server{path: filepath.Join(dir, "progress.json"), state: State{PlanEnabled: true, Cursor: -1, Goal: 20, Cards: map[int]Card{}, Days: map[string]Day{}}}
+	s := &Server{path: filepath.Join(dir, "progress.json"), state: State{PlanEnabled: true, Cursor: -1, Goal: 20, PracticePerRound: 10, PracticeWindow: 30, Cards: map[int]Card{}, Days: map[string]Day{}}}
 	zone, err := time.LoadLocation("Asia/Shanghai")
 	if err != nil {
 		return nil, err
@@ -134,11 +143,21 @@ func openServer(dir string) (*Server, error) {
 	if err = json.Unmarshal(b, &s.state); err != nil {
 		return nil, err
 	}
-	if s.state.Cards == nil || s.state.Days == nil || s.state.Goal < 1 || s.state.Goal > 200 || s.state.Cursor < -1 || s.state.Cursor > len(s.words) {
+	// 旧进度文件没有练习设置时补默认值，与新用户一致。
+	if s.state.PracticePerRound == 0 {
+		s.state.PracticePerRound = 10
+	}
+	if s.state.PracticeWindow == 0 {
+		s.state.PracticeWindow = 30
+	}
+	if s.state.Cards == nil || s.state.Days == nil || s.state.Goal < 1 || s.state.Goal > 200 || s.state.Cursor < -1 || s.state.Cursor > len(s.words) || s.state.PracticePerRound < 1 || s.state.PracticePerRound > 100 || s.state.PracticeWindow < 10 || s.state.PracticeWindow > 200 {
 		return nil, errors.New("invalid progress file")
 	}
 	if start := s.state.SequenceStart; start != nil && (*start < 0 || *start > s.state.Cursor || *start >= len(s.words)) {
 		return nil, errors.New("invalid sequence start")
+	}
+	if r := s.state.PracticeRange; r != nil && (r.Start < 0 || r.End < r.Start || r.End >= len(s.words)) {
+		return nil, errors.New("invalid practice range")
 	}
 	for id, c := range s.state.Cards {
 		if c.Rating != nil {
@@ -195,10 +214,12 @@ func (s *Server) view(now time.Time) View {
 	v := View{State: s.state, Today: day, Fresh: []int{}, Review: []int{}, Practice: []int{}}
 	v.Cursor = s.sequencePosition()
 	left := v.Goal - v.Days[day].New + v.Days[day].SequenceNew
+	var today []int
 	for i := range s.words {
 		c := v.Cards[i]
-		if v.PlanEnabled && c.PlanDate == day {
-			v.Practice = append(v.Practice, i)
+		// 当天以任何方式自评过的词都计入计划模式的练习池，不再只认计划学习。
+		if v.PlanEnabled && c.Last == day {
+			today = append(today, i)
 		}
 		if c.Last == "" {
 			if v.PlanEnabled && len(v.Fresh) < left {
@@ -213,21 +234,37 @@ func (s *Server) view(now time.Time) View {
 		}
 	}
 	sort.SliceStable(v.Review, func(i, j int) bool { return v.Cards[v.Review[i]].Due < v.Cards[v.Review[j]].Due })
-	if v.PlanEnabled {
-		v.Practice = append(v.Practice, v.Review...)
-		v.Practice = append(v.Practice, v.Fresh...)
-	} else {
-		start, end := v.Cursor, v.Cursor
-		if v.SequenceStart != nil {
-			start = *v.SequenceStart
-		} else if v.Cursor == len(s.words) {
-			start = max(0, end-10)
-		}
-		if start == end {
-			end = min(len(s.words), start+10)
-		}
-		for i := start; i < end; i++ {
+	seen := map[int]bool{}
+	add := func(i int) {
+		if !seen[i] {
+			seen[i] = true
 			v.Practice = append(v.Practice, i)
+		}
+	}
+	if v.PracticeRange != nil {
+		// 手动范围优先于计划与顺序的默认词池。
+		for i := v.PracticeRange.Start; i <= v.PracticeRange.End; i++ {
+			add(i)
+		}
+	} else if v.PlanEnabled {
+		for _, i := range today {
+			add(i)
+		}
+		for _, i := range v.Review {
+			add(i)
+		}
+		for _, i := range v.Fresh {
+			add(i)
+		}
+	} else {
+		base := v.Cursor
+		if v.SequenceStart != nil {
+			base = *v.SequenceStart
+		}
+		start := max(base, v.Cursor-v.PracticeWindow)
+		end := min(len(s.words), v.Cursor+max(10, v.PracticePerRound))
+		for i := start; i < end; i++ {
+			add(i)
 		}
 	}
 	return v
@@ -251,10 +288,30 @@ func (s *Server) apply(a Action, now time.Time) error {
 		if a.Value < 1 || a.Value > 200 {
 			return invalid
 		}
+		if a.PerRound != nil && (*a.PerRound < 1 || *a.PerRound > 100) {
+			return invalid
+		}
+		if a.Window != nil && (*a.Window < 10 || *a.Window > 200) {
+			return invalid
+		}
 		st.Goal = a.Value
 		if a.PlanEnabled != nil {
 			st.PlanEnabled = *a.PlanEnabled
 		}
+		if a.PerRound != nil {
+			st.PracticePerRound = *a.PerRound
+		}
+		if a.Window != nil {
+			st.PracticeWindow = *a.Window
+		}
+	case "practiceRange":
+		// ID 为起始序号，Value 为结束序号。
+		if a.Value < a.ID || a.Value >= len(s.words) {
+			return invalid
+		}
+		st.PracticeRange = &PracticeRange{Start: a.ID, End: a.Value}
+	case "clearPracticeRange":
+		st.PracticeRange = nil
 	case "seek":
 		st.SequenceStart = &a.ID
 		st.Cursor = a.ID
@@ -267,9 +324,10 @@ func (s *Server) apply(a Action, now time.Time) error {
 		d.Quiz++
 		d.Correct += a.Value
 		c.Wrong = a.Value == 0
-	case "grade", "sequence", "book":
+	case "grade", "sequence", "book", "range":
 		ordered := a.Type == "sequence"
 		fromBook := a.Type == "book"
+		fromRange := a.Type == "range"
 		if a.Value < 0 || a.Value > 3 {
 			return invalid
 		}
@@ -301,11 +359,14 @@ func (s *Server) apply(a Action, now time.Time) error {
 				st.SequenceStart = &a.ID
 			}
 			st.Cursor = a.ID + 1
+		} else if fromRange {
+			// 打乱范围学习不校验顺序位置、不受每日额度与复习日期限制，
+			// 也不移动顺序学习位置；仅按自评更新单词状态。
 		} else if !st.PlanEnabled || c.Mastered != "" || (c.Last != "" && c.Due > day) {
 			return invalid
 		}
 		if c.Last == "" {
-			if ordered {
+			if ordered || fromRange {
 				d.SequenceNew++
 			} else if d.New-d.SequenceNew >= st.Goal {
 				return invalid
@@ -343,10 +404,10 @@ func (s *Server) apply(a Action, now time.Time) error {
 	default:
 		return invalid
 	}
-	if a.Type != "goal" && a.Type != "seek" {
+	if a.Type != "goal" && a.Type != "seek" && a.Type != "practiceRange" && a.Type != "clearPracticeRange" {
 		st.Cards[a.ID] = c
 	}
-	if a.Type == "quiz" || a.Type == "grade" || a.Type == "sequence" || a.Type == "book" {
+	if a.Type == "quiz" || a.Type == "grade" || a.Type == "sequence" || a.Type == "book" || a.Type == "range" {
 		st.Days[day] = d
 	}
 	st.Revision++

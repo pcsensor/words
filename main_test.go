@@ -220,6 +220,14 @@ func TestPracticeFollowsPrimaryMode(t *testing.T) {
 			t.Fatalf("got %v; expected %v", got, want)
 		}
 	}
+	checkRange := func(lo, hi int) {
+		t.Helper()
+		want := []int{}
+		for i := lo; i <= hi; i++ {
+			want = append(want, i)
+		}
+		check(want...)
+	}
 	plan(true)
 	check(0, 1, 2)
 	apply(Action{Type: "grade", ID: 0, Value: 3})
@@ -227,29 +235,127 @@ func TestPracticeFollowsPrimaryMode(t *testing.T) {
 	check(0, 1, 2)
 	apply(Action{Type: "seek", ID: 10})
 	apply(Action{Type: "sequence", ID: 10, Value: 0})
-	check(0, 1, 2)
+	// 当天顺序学过的词当天计入计划练习池。
+	check(0, 1, 10, 2)
 	plan(false)
-	check(10)
+	// 顺序池为最近段加向后预览（默认段30、每轮10），不再只到当前已学词。
+	checkRange(10, 20)
 	apply(Action{Type: "sequence", ID: 11, Value: 3})
 	apply(Action{Type: "quiz", ID: 11, Value: 1})
-	check(10, 11)
+	checkRange(10, 21)
 	s, err = openServer(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	check(10, 11)
+	checkRange(10, 21)
 	apply(Action{Type: "seek", ID: 998})
 	check(998, 999)
 	apply(Action{Type: "sequence", ID: 998, Value: 1})
-	check(998)
+	check(998, 999)
 	apply(Action{Type: "sequence", ID: 999, Value: 3})
 	check(998, 999)
 	plan(true)
-	check(0, 1, 2)
+	check(0, 1, 10, 11, 998, 999, 2)
 	now = now.AddDate(0, 0, 1)
 	check(1, 10, 998, 2, 3, 4)
 	apply(Action{Type: "grade", ID: 1, Value: 3})
 	check(1, 10, 998, 2, 3, 4)
+}
+
+func TestPracticeSettingsAndManualRange(t *testing.T) {
+	dir := t.TempDir()
+	s, err := openServer(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2026, 12, 12, 10, 0, 0, 0, s.zone)
+	apply := func(a Action) {
+		t.Helper()
+		if err := s.apply(a, now); err != nil {
+			t.Fatal(a, err)
+		}
+	}
+	ip := func(n int) *int { return &n }
+	rng := func(lo, hi int) []int {
+		out := []int{}
+		for i := lo; i <= hi; i++ {
+			out = append(out, i)
+		}
+		return out
+	}
+	if v := s.view(now); v.PracticePerRound != 10 || v.PracticeWindow != 30 || v.PracticeRange != nil {
+		t.Fatal("practice defaults")
+	}
+	for _, a := range []Action{
+		{Type: "goal", Value: 20, PerRound: ip(0)},
+		{Type: "goal", Value: 20, PerRound: ip(101)},
+		{Type: "goal", Value: 20, Window: ip(9)},
+		{Type: "goal", Value: 20, Window: ip(201)},
+	} {
+		if s.apply(a, now) == nil || s.state.PracticePerRound != 10 || s.state.PracticeWindow != 30 {
+			t.Fatal("invalid practice settings accepted", a)
+		}
+	}
+	apply(Action{Type: "goal", Value: 20, PerRound: ip(5), Window: ip(20)})
+	off := false
+	apply(Action{Type: "goal", Value: 20, PlanEnabled: &off})
+	if s.state.PracticePerRound != 5 || s.state.PracticeWindow != 20 {
+		t.Fatal("practice settings not saved")
+	}
+	apply(Action{Type: "seek", ID: 0})
+	for i := 0; i < 35; i++ {
+		apply(Action{Type: "sequence", ID: i, Value: 2})
+	}
+	if got := s.view(now).Practice; !slices.Equal(got, rng(15, 44)) {
+		t.Fatalf("sequence window: got %v; expected %v", got, rng(15, 44))
+	}
+	apply(Action{Type: "practiceRange", ID: 100, Value: 109})
+	if got := s.view(now).Practice; !slices.Equal(got, rng(100, 109)) {
+		t.Fatalf("manual range: got %v", got)
+	}
+	for _, a := range []Action{
+		{Type: "practiceRange", ID: 110, Value: 109},
+		{Type: "practiceRange", ID: 100, Value: 1000},
+	} {
+		if s.apply(a, now) == nil || s.state.PracticeRange.Start != 100 || s.state.PracticeRange.End != 109 {
+			t.Fatal("invalid manual range accepted", a)
+		}
+	}
+	s, err = openServer(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if v := s.view(now); v.PracticePerRound != 5 || v.PracticeWindow != 20 || v.PracticeRange == nil || v.PracticeRange.Start != 100 || v.PracticeRange.End != 109 || !slices.Equal(v.Practice, rng(100, 109)) {
+		t.Fatal("manual range restore")
+	}
+	apply(Action{Type: "clearPracticeRange"})
+	if got := s.view(now).Practice; !slices.Equal(got, rng(15, 44)) {
+		t.Fatalf("clear range: got %v", got)
+	}
+	apply(Action{Type: "range", ID: 500, Value: 2})
+	apply(Action{Type: "range", ID: 501, Value: 3})
+	apply(Action{Type: "range", ID: 501, Value: 0})
+	v := s.view(now)
+	if v.Cursor != 35 || *s.state.SequenceStart != 0 || v.Studied != 37 || v.Cards[500].Rating == nil || *v.Cards[500].Rating != 2 || v.Cards[500].Due != "2026-12-13" || v.Cards[500].Sequential || v.Cards[501].Mastered != "" || !v.Cards[501].Wrong || v.Days[v.Today].New != 37 || v.Days[v.Today].SequenceNew != 37 || v.Days[v.Today].Review != 1 {
+		t.Fatal("range grading", v.Cards[500], v.Cards[501], v.Days[v.Today])
+	}
+	on := true
+	apply(Action{Type: "goal", Value: 1, PlanEnabled: &on})
+	if v = s.view(now); !slices.Equal(v.Fresh, []int{35}) || s.state.PracticePerRound != 5 || s.state.PracticeWindow != 20 {
+		t.Fatal("range grading consumed plan quota", v.Fresh)
+	}
+	// 旧进度缺少新字段时补默认值。
+	oldDir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(oldDir, "progress.json"), []byte(`{"goal":20,"cards":{},"days":{}}`), 0600); err != nil {
+		t.Fatal(err)
+	}
+	old, err := openServer(oldDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if old.state.PracticePerRound != 10 || old.state.PracticeWindow != 30 || old.state.PracticeRange != nil {
+		t.Fatal("legacy practice defaults")
+	}
 }
 
 func TestPronunciations(t *testing.T) {
@@ -356,7 +462,8 @@ func TestLegacyRatings(t *testing.T) {
 	if err := s.apply(Action{Type: "book", ID: 1, Book: &n, Value: 1}, now); err != nil {
 		t.Fatal(err)
 	}
-	if v := s.view(now); *v.Cards[1].Rating != 1 || v.Days[v.Today].Review != 1 || v.Days[v.Today].New != 0 || slices.Contains(v.Practice, 1) {
+	// 当天重新自评过的词计入当天计划练习池。
+	if v := s.view(now); *v.Cards[1].Rating != 1 || v.Days[v.Today].Review != 1 || v.Days[v.Today].New != 0 || !slices.Contains(v.Practice, 1) {
 		t.Fatal("reassessment")
 	}
 }
