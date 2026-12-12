@@ -484,7 +484,7 @@ func (s *Server) logout(w http.ResponseWriter, r *http.Request) {
 
 func isPublicAuthPath(r *http.Request) bool {
 	switch r.URL.Path {
-	case "/login", "/login.css", "/login.js", "/logo.svg":
+	case "/login", "/style.css", "/login.css", "/art.js", "/login.js", "/logo.svg":
 		return r.Method == http.MethodGet
 	case "/api/auth/status":
 		return r.Method == http.MethodGet

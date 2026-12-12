@@ -1,11 +1,81 @@
-.loginBody{min-height:100vh;display:grid;place-items:center;padding:24px}
-.loginCard{width:min(420px,100%);margin:0}
-.loginBrand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:760;letter-spacing:1px;margin-bottom:18px}
-.loginBrand img{width:38px;height:38px}
-.loginCard h1{font-size:26px;margin-bottom:8px}
-.loginCard>p{color:var(--muted)}
-.loginCard form label{margin-top:20px}
-.loginCard input{width:100%;margin-top:8px}
-.loginError{background:#fff0ef;color:#c55042;border-radius:10px;padding:10px 12px;margin-top:16px;font-size:14px}
-.loginNotice{background:#fff8e6;color:#8a6d1d;border-radius:10px;padding:10px 12px;margin-top:16px;font-size:14px}
-.loginCard .primary:disabled{opacity:.55;cursor:default}
+.loginBody{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(1100px 520px at 88% -8%,#dcf2fb 0%,#dcf2fb00 60%),radial-gradient(900px 520px at -12% 108%,#e3f7f0 0%,#e3f7f000 58%),#f6f9fa}
+.loginHeader{background:#ffffffd9;border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.loginBar{height:76px;display:flex;align-items:center;justify-content:space-between}
+.loginBar .brand{font-size:23px}
+.loginBar .brand img{width:35px;height:35px}
+.loginBadge{display:inline-flex;align-items:center;gap:8px;color:#56717d;font-size:13px;background:#eef7f8;border:1px solid #e1eef0;border-radius:999px;padding:7px 14px}
+.loginBadge svg{width:16px;height:16px;color:var(--teal)}
+.loginMain{flex:1;display:grid;place-items:center;width:min(1100px,91%);margin:auto;padding:36px 0 20px}
+.loginShell{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);width:min(1020px,100%);min-height:590px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 26px 80px #163b4a14,0 2px 8px #163b4a08;overflow:hidden}
+.loginArtPane{position:relative;isolation:isolate;overflow:hidden;background:#e3f6fe;color:#17374b;padding:46px 46px 210px;display:flex;flex-direction:column}
+.loginArtPane:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#e3f6fe 0%,#e3f6fee8 38%,#e3f6fe96 61%,#e3f6fe00 84%)}
+#loginArt{position:absolute;left:0;right:0;bottom:0;z-index:-2;width:100%;height:auto}
+.loginEyebrow{display:inline-flex;align-items:center;gap:6px;width:max-content;border-radius:999px;background:#ffffffa8;color:var(--teal);font-size:12px;font-weight:650;letter-spacing:1.4px;padding:6px 12px;box-shadow:inset 0 0 0 1px #ffffff90}
+.loginIntro h1{font-size:clamp(32px,3.2vw,42px);line-height:1.25;letter-spacing:-.5px;margin:24px 0 0;color:#123740;font-weight:760}
+.loginIntro p{margin-top:14px;font-size:15px;line-height:1.9;color:#4c6b78;max-width:32em}
+.loginFeatures{list-style:none;display:grid;gap:11px;margin:30px 0 0;padding:0}
+.loginFeatures li{display:flex;align-items:center;gap:11px;font-size:14.5px;font-weight:550;color:#2e5561}
+.loginCheck{width:27px;height:27px;flex:none;display:grid;place-items:center;border-radius:9px;background:#ffffffb8;color:var(--teal);box-shadow:0 1px 2px #1d384a12,inset 0 0 0 1px #ffffff80}
+.loginCheck svg{width:15px;height:15px}
+.loginMascot{position:absolute;right:34px;bottom:24px;z-index:1;width:78px;height:78px;border-radius:50%;background:#ffe6b2;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:0 12px 26px #1d384a29,inset 0 0 0 1px #ffffff88}
+.loginMascot svg{width:68px;height:68px;transform:translateY(5px)}
+.loginFormPane{display:flex;flex-direction:column;justify-content:center;padding:44px 46px;background:#fff}
+.loginFormPane .loginEyebrow{background:#e7f8f3;letter-spacing:1.2px;box-shadow:none}
+.loginFormHead h2{font-size:30px;margin:16px 0 0;letter-spacing:.2px;color:var(--ink)}
+.loginFormHead p{margin-top:9px;color:var(--muted);font-size:14px;line-height:1.7}
+#loginForm{margin-top:26px}
+#loginForm label{display:block;margin-top:18px;font-weight:600;font-size:14px;color:#3c505b}
+#loginForm label:first-child{margin-top:0}
+.field{position:relative;margin-top:8px}
+.fieldLead{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:#8b9ba3;pointer-events:none}
+.field input{width:100%;height:50px;padding:0 14px 0 44px;background:#fbfdfd;border:1px solid #dce5e8;border-radius:12px;transition:border-color .14s,box-shadow .14s,background .14s}
+.field input:hover{border-color:#cbdadd}
+.field input:focus,.field input:focus-visible{outline:none;background:#fff;border-color:var(--teal);box-shadow:0 0 0 4px #0089711a}
+.field input::placeholder{color:#a8b5bc}
+#password{padding-right:50px}
+.pwToggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:9px;color:#8798a1}
+.pwToggle:hover,.pwToggle[aria-pressed=true]{background:#e7f6f3;color:var(--teal)}
+.pwToggle svg{width:19px;height:19px}
+.loginError,.loginNotice{border-radius:11px;padding:11px 13px;margin:16px 0 0;font-size:13.5px;line-height:1.6}
+.loginError{background:#fff2f0;color:#b8483c;border:1px solid #f4d6d2}
+.loginNotice{background:#fff9ea;color:#7f641d;border:1px solid #f1e3bc}
+.loginSubmit{margin-top:22px;min-height:50px;font-size:16px;justify-content:center;gap:10px;box-shadow:0 8px 18px #0079621f}
+.loginSubmit svg{width:18px;height:18px;transition:transform .14s}
+.loginSubmit:hover svg{transform:translateX(2px)}
+.loginSubmit:disabled{opacity:.55;cursor:default;box-shadow:none}
+.loginSubmit:disabled svg{display:none}
+.loginFootnote{display:flex;align-items:center;gap:7px;margin-top:24px;padding-top:18px;border-top:1px solid #eef3f4;font-size:12.5px;color:#8b9aa2}
+.loginFootnote svg{width:15px;height:15px;flex:none;color:#9cabb2}
+.loginFooter{text-align:center;color:#84959d;font-size:12.5px;padding:0 0 26px}
+@media(max-width:900px){
+  .loginMain{padding:24px 0 16px}
+  .loginShell{grid-template-columns:1fr;width:min(560px,100%);min-height:0}
+  .loginArtPane{min-height:270px;padding:30px 30px 142px}
+  .loginIntro h1{font-size:30px;margin-top:18px}
+  .loginIntro p{font-size:14px;line-height:1.75;margin-top:10px}
+  .loginFeatures{display:none}
+  .loginMascot{width:64px;height:64px;right:24px;bottom:20px}
+  .loginMascot svg{width:56px;height:56px}
+  .loginFormPane{padding:34px 32px 36px}
+  .loginFormHead h2{font-size:27px}
+}
+@media(max-width:600px){
+  .loginBar{height:66px}
+  .loginBadge{display:none}
+  .loginMain{width:min(560px,92%);padding:18px 0 14px}
+  .loginShell{border-radius:20px}
+  .loginArtPane{min-height:250px;padding:26px 24px 128px}
+  .loginIntro h1{font-size:26px;margin-top:16px}
+  .loginIntro p{font-size:13.5px}
+  .loginFormPane{padding:28px 22px 30px}
+  .loginFormHead h2{font-size:24px}
+  .field input{height:48px}
+  .loginMascot{width:56px;height:56px;right:20px;bottom:16px}
+  .loginMascot svg{width:50px;height:50px}
+  .loginFooter{padding-bottom:18px}
+}
+@media(max-width:380px){
+  .loginIntro p br{display:none}
+  .loginFormPane{padding:26px 18px 28px}
+  .loginMascot{display:none}
+}

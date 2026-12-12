@@ -8,22 +8,77 @@
 <link rel="icon" href="/logo.svg">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/login.css">
+<script defer src="/art.js"></script>
 <script defer src="/login.js"></script>
 </head>
 <body class="loginBody">
-<main class="panel loginCard">
-  <div class="loginBrand"><img src="/logo.svg" alt="">词屿</div>
-  <h1>登录</h1>
-  <p>登录后继续你的考研英语学习。</p>
-  <div id="setupNotice" class="loginNotice" hidden>服务尚未设置登录账号，请先在服务端通过命令设置用户名和密码。</div>
-  <form id="loginForm">
-    <label for="username">用户名</label>
-    <input id="username" name="username" autocomplete="username" required maxlength="64" autofocus>
-    <label for="password">密码</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
-    <p id="loginError" class="loginError" role="alert" hidden></p>
-    <button id="loginButton" class="primary wide" type="submit">登录</button>
-  </form>
+<header class="loginHeader">
+  <div class="bar wrap loginBar">
+    <a class="brand" href="/"><img src="/logo.svg" alt="">词屿</a>
+    <span class="loginBadge">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+      考研英语核心 1000 词
+    </span>
+  </div>
+</header>
+
+<main class="loginMain">
+  <section class="loginShell" aria-labelledby="loginTitle">
+    <div class="loginArtPane">
+      <div class="loginIntro">
+        <span class="loginEyebrow">每天进步一点点</span>
+        <h1>欢迎回来</h1>
+        <p>登录后继续你的单词计划。<br>海岸线每天都在，学习也是。</p>
+        <ul class="loginFeatures">
+          <li><span class="loginCheck"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></span>每日计划与学习打卡</li>
+          <li><span class="loginCheck"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></span>分级词本与生词本</li>
+          <li><span class="loginCheck"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m20 6-11 11-5-5"/></svg></span>拼写、听写专项练习</li>
+        </ul>
+      </div>
+      <canvas id="loginArt" width="400" height="140" aria-hidden="true"></canvas>
+      <span class="loginMascot" id="loginMascot" aria-hidden="true"></span>
+    </div>
+
+    <div class="loginFormPane">
+      <div class="loginFormHead">
+        <span class="loginEyebrow">词屿账号</span>
+        <h2 id="loginTitle">登录</h2>
+        <p>使用服务端设置的账号密码继续。</p>
+      </div>
+
+      <div id="setupNotice" class="loginNotice" hidden>服务尚未设置登录账号，请先在服务端通过命令设置用户名和密码。</div>
+
+      <form id="loginForm">
+        <label for="username">用户名</label>
+        <div class="field">
+          <svg class="fieldLead" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.1 3.6-7 8-7s8 2.9 8 7"/></svg>
+          <input id="username" name="username" autocomplete="username" required maxlength="64" autofocus placeholder="请输入用户名">
+        </div>
+
+        <label for="password">密码</label>
+        <div class="field">
+          <svg class="fieldLead" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256" placeholder="请输入密码">
+          <button id="togglePassword" class="pwToggle" type="button" aria-label="显示密码" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <p id="loginError" class="loginError" role="alert" hidden></p>
+        <button id="loginButton" class="primary wide loginSubmit" type="submit">
+          <span class="loginButtonLabel">登录</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+
+      <div class="loginFootnote">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        登录状态仅保存在当前浏览器
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="loginFooter">词屿 · 考研英语背单词</footer>
 </body>
 </html>

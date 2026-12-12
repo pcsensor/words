@@ -3,6 +3,20 @@ const loginForm=document.querySelector('#loginForm')
 const loginError=document.querySelector('#loginError')
 const setupNotice=document.querySelector('#setupNotice')
 const loginButton=document.querySelector('#loginButton')
+const loginButtonLabel=loginButton.querySelector('.loginButtonLabel')
+const passwordInput=document.querySelector('#password')
+const togglePassword=document.querySelector('#togglePassword')
+const loginArt=document.querySelector('#loginArt')
+const loginMascot=document.querySelector('#loginMascot')
+if(loginArt&&typeof coast==='function')coast(loginArt)
+if(loginMascot&&typeof sprite==='function')loginMascot.innerHTML=sprite('cat')
+togglePassword.addEventListener('click',()=>{
+  const show=passwordInput.type==='password'
+  passwordInput.type=show?'text':'password'
+  togglePassword.setAttribute('aria-pressed',String(show))
+  togglePassword.setAttribute('aria-label',show?'隐藏密码':'显示密码')
+  passwordInput.focus({preventScroll:true})
+})
 function safeNext(){
   const next=new URLSearchParams(location.search).get('next')
   return next&&next.startsWith('/')&&!next.startsWith('//')&&next!=='/login'?next:'/'
@@ -20,7 +34,7 @@ async function checkAuthStatus(){
     if(!data.configured){
       setupNotice.hidden=false
       loginButton.disabled=true
-      loginButton.textContent='服务未配置登录'
+      loginButtonLabel.textContent='服务未配置登录'
     }
   }catch{}
 }
