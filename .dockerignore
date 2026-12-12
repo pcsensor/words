@@ -1,7 +1,6 @@
 *
 !go.mod
-!main.go
-!main_test.go
+!*.go
 !words.json
 !web/
 !web/**
